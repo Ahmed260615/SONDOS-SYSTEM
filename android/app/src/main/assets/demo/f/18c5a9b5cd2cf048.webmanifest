@@ -1,0 +1,11 @@
+{
+  "name": "سندس · نظام التتبع",
+  "short_name": "سندس",
+  "start_url": "/",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f6f4ee",
+  "theme_color": "#4a5632",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

@@ -30,6 +30,7 @@ import android.webkit.URLUtil;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -38,6 +39,8 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.lang.reflect.Method;
 import java.util.UUID;
@@ -54,6 +57,10 @@ import java.util.concurrent.Executors;
  */
 public class MainActivity extends Activity {
     private static final String ASSET = "file:///android_asset/";
+    /** Offline demo with sample data (assets/demo, made by scripts/demo-snapshot.mjs). */
+    private static final String DEMO_HOST = "appassets.androidplatform.net";
+    private static final String DEMO = "https://" + DEMO_HOST;
+    private JSONObject demoMap;
     private static final UUID SPP = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB");
     private static final int REQ_CAMERA = 1, REQ_BT = 2;
 
@@ -115,7 +122,7 @@ public class MainActivity extends Activity {
 
     private boolean isOurs(String url) {
         if (url == null) return false;
-        if (url.startsWith(ASSET)) return true;
+        if (url.startsWith(ASSET) || url.startsWith(DEMO + "/")) return true;
         String s = server();
         if (s.isEmpty()) return false;
         Uri a = Uri.parse(url), b = Uri.parse(s);
@@ -134,6 +141,13 @@ public class MainActivity extends Activity {
                 Toast.makeText(MainActivity.this, "مفيش تطبيق يفتح الرابط ده", Toast.LENGTH_SHORT).show();
             }
             return true;
+        }
+
+        @Override
+        public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
+            Uri u = req.getUrl();
+            if (!DEMO_HOST.equals(u.getHost())) return null;
+            return demo(u, req.getMethod());
         }
 
         @Override
@@ -217,6 +231,41 @@ public class MainActivity extends Activity {
         }
     }
 
+    // ---------------------------------------------------------------- demo
+
+    private WebResourceResponse demo(Uri u, String method) {
+        try {
+            if (demoMap == null) {
+                try (InputStream in = getAssets().open("demo/map.json")) {
+                    ByteArrayOutputStream b = new ByteArrayOutputStream();
+                    byte[] buf = new byte[16384];
+                    for (int n; (n = in.read(buf)) > 0; ) b.write(buf, 0, n);
+                    demoMap = new JSONObject(b.toString("UTF-8"));
+                }
+            }
+            String path = u.getPath() == null ? "/" : u.getPath();
+            String q = u.getQuery();
+            String file = null;
+            if (!"GET".equalsIgnoreCase(method)) {
+                file = demoMap.getString("notice"); // the demo never saves anything
+            } else {
+                JSONObject pages = demoMap.getJSONObject("pages"), assets = demoMap.getJSONObject("assets");
+                String key = q == null ? path : path + "?" + q;
+                file = pages.optString(key, null);
+                if (file == null && !path.endsWith("/")) file = pages.optString(path + "/", null);
+                if (file == null && q == null) file = assets.optString(path, null);
+                if (file == null) file = assets.optString(key, null);
+                if (file == null) file = demoMap.getString("notice");
+            }
+            String mime = file.endsWith(".html") ? "text/html" : file.endsWith(".css") ? "text/css"
+                    : file.endsWith(".svg") ? "image/svg+xml" : file.endsWith(".ttf") ? "font/ttf"
+                    : file.endsWith(".woff2") ? "font/woff2" : file.endsWith(".png") ? "image/png" : "application/octet-stream";
+            return new WebResourceResponse(mime, "utf-8", getAssets().open("demo/" + file));
+        } catch (Exception e) {
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, null);
+        }
+    }
+
     // ---------------------------------------------------------------- bridge
 
     private void reply(int id, boolean ok, Object data) {
@@ -260,6 +309,10 @@ public class MainActivity extends Activity {
                 web.loadUrl(u + "/");
                 break;
             }
+            case "openDemo":
+                web.clearHistory();
+                web.loadUrl(DEMO + "/");
+                break;
             case "openSetup":
                 web.loadUrl(ASSET + "setup.html");
                 break;
