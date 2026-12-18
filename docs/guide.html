@@ -1,0 +1,410 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>سندس · دليل السيستم</title><style>
+@font-face { font-family: Bukra; src: url(file:///home/user/sondos/public/fonts/Bukra-Light.ttf); font-weight: 300; }
+@font-face { font-family: Bukra; src: url(file:///home/user/sondos/public/fonts/Bukra-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Bukra; src: url(file:///home/user/sondos/public/fonts/Bukra-Bold.ttf); font-weight: 700; }
+@font-face { font-family: Cairo; src: url(file:///home/user/sondos/public/fonts/Cairo-Variable.ttf); font-weight: 200 1000; }
+@page { size: A4; margin: 16mm 15mm 18mm; }
+:root { --olive: #4a5632; --deep: #36401f; --tint: #e5e8d9; --ink: #1e211b; --muted: #6b6f63; --line: #dcd8cc; --soft: #ebe8df; --bg: #f6f4ee; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; overflow-wrap: anywhere; color: var(--ink); font-family: Cairo, sans-serif; font-size: 10.5pt; line-height: 1.75; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+h1, h2, h3, .head { font-family: Bukra, Cairo, sans-serif; }
+.cover { height: 258mm; display: flex; flex-direction: column; justify-content: space-between; background: var(--bg); padding: 26mm 16mm 18mm; border-radius: 3mm; page-break-after: always; overflow: hidden; }
+.cover .brand { font-family: Bukra; font-weight: 700; font-size: 66pt; color: var(--deep); line-height: 1; }
+.cover h1 { font-weight: 400; font-size: 24pt; margin: 14mm 0 4mm; }
+.cover p { color: var(--muted); font-size: 12pt; max-width: 120mm; margin: 0; }
+.cover .rule { height: 1px; background: var(--line); margin: 8mm 0; }
+.cover .meta { display: flex; gap: 14mm; font-size: 10pt; color: var(--muted); }
+.cover .meta b { display: block; color: var(--ink); font-weight: 600; }
+.chap { page-break-before: always; }
+.kicker { font-size: 9pt; font-weight: 700; color: var(--olive); letter-spacing: .02em; }
+h2.ct { font-size: 22pt; font-weight: 700; margin: 2mm 0 2mm; color: var(--ink); }
+.lead { color: var(--muted); font-size: 11pt; margin: 0 0 8mm; max-width: 150mm; }
+.screen { display: grid; grid-template-columns: 52mm minmax(0, 1fr); gap: 9mm; padding: 6mm 0; border-top: 1px solid var(--soft); break-inside: avoid; }
+.screen.wide { display: block; }
+.phone { width: 52mm; border: 1px solid var(--line); border-radius: 5mm; overflow: hidden; background: #fff; align-self: start; }
+.phone img { width: 100%; display: block; max-height: 104mm; object-fit: cover; object-position: top; }
+.wideimg { border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; margin-bottom: 5mm; }
+.wideimg img { width: 100%; display: block; max-height: 96mm; object-fit: cover; object-position: top; }
+.screen h3 { font-size: 14pt; font-weight: 700; margin: 0 0 1mm; }
+.who { display: inline-block; font-size: 8.5pt; font-weight: 700; color: var(--deep); background: var(--tint); padding: 0 2.5mm; border-radius: 1mm; margin-bottom: 3mm; }
+.lbl { font-size: 8.5pt; font-weight: 700; color: var(--muted); margin-top: 3mm; }
+.screen p { margin: 0; }
+.tip { margin-top: 3.5mm; border-inline-start: 2px solid var(--olive); padding: 1.5mm 3.5mm; background: var(--bg); font-size: 9.8pt; }
+.wide .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+th { text-align: start; font-size: 8.5pt; color: var(--muted); padding: 2mm; border-bottom: 1px solid var(--line); }
+td { padding: 2.4mm 2mm; border-bottom: 1px solid var(--soft); vertical-align: top; }
+.flow { display: flex; flex-wrap: wrap; gap: 2.5mm; align-items: center; margin: 4mm 0 8mm; }
+.flow .b { border: 1px solid var(--line); background: #fff; border-radius: 1.5mm; padding: 2mm 3.5mm; font-size: 9.5pt; font-weight: 600; }
+.flow .b.on { background: var(--tint); border-color: var(--olive); color: var(--deep); }
+.flow .a { color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 9mm; }
+.box { border: 1px solid var(--line); border-radius: 2mm; padding: 4.5mm 5mm; break-inside: avoid; }
+.box h4 { font-family: Bukra; font-size: 12pt; margin: 0 0 1.5mm; }
+.box p, .box li { font-size: 10pt; color: #3a3d35; }
+.box ul { margin: 0; padding-inline-start: 5mm; }
+.big { font-family: Bukra; font-weight: 300; font-size: 26pt; color: var(--deep); line-height: 1.1; }
+.sec { margin-top: 9mm; }
+h3.s { font-size: 14pt; margin: 0 0 3mm; }
+</style></head><body>
+<div class="cover">
+  <div><div class="brand">سندس</div><h1>دليل نظام تتبع القطع</h1><p>رحلة كاملة في السيستم من أول ليبل بيتطبع في المصنع لحد تقسيم الربح آخر الشهر، شاشة بشاشة.</p></div>
+  <div><div class="rule"></div><div class="meta"><div><b>١٨ ديسمبر ٢٠٢٦</b>التاريخ</div><div><b>47 شاشة</b>في الدليل</div><div><b>المصنع · الستور · الأونلاين · الجملة</b>القنوات</div></div></div>
+</div>
+
+<div class="chap" style="page-break-before:auto">
+  <div class="kicker">الفكرة في صفحة</div>
+  <h2 class="ct">كل قطعة ليها رقم، وكل حركة ليها سكان</h2>
+  <p class="lead">السيستم مبني على قاعدة واحدة: القطعة مش بتتحرك من مكان لمكان، ولا بتتباع، ولا بترجع، إلا بسكان لكودها. وبالتالي في أي لحظة معروف كل قطعة فين، ومين حرّكها، واتباعت بكام.</p>
+  <div class="flow">
+    <span class="b on">اتعملت في المصنع</span><span class="a">←</span><span class="b">ليبل + QR</span><span class="a">←</span><span class="b on">سكان: دخلت المخزن</span><span class="a">←</span>
+    <span class="b">تحويل للستور</span><span class="a">/</span><span class="b">أوردر أونلاين</span><span class="a">/</span><span class="b">أوردر جملة</span><span class="a">←</span><span class="b on">اتباعت</span><span class="a">←</span><span class="b">الفلوس اتحصّلت</span><span class="a">←</span><span class="b on">الربح اتقسم</span>
+  </div>
+  <h3 class="s">مين بيعمل إيه</h3>
+  <table>
+    <tr><th>الدور</th><th>العدد</th><th>بيعمل إيه في السيستم</th></tr>
+    <tr><td><b>مسؤول المصنع</b></td><td>1</td><td>يسجل الإنتاج ويطبع الليبلز ويأكد بالسكان، يحوّل للستور، يجهّز أوردرات الأونلاين والجملة بالسكان، يسلّم لشركة الشحن، يستلم المرتجعات.</td></tr>
+    <tr><td><b>الكاشير</b></td><td>2</td><td>يستلم التحويلات بالسكان، يبيع، يستبدل خلال 48 ساعة، يطلب موافقة على أي خصم.</td></tr>
+    <tr><td><b>الموديريتور</b></td><td>1</td><td>تدخل أوردرات السوشيال وتتابع حالتها. مابتلمسش المخزن.</td></tr>
+    <tr><td><b>الشركاء</b></td><td>3</td><td>يشوفوا كل حاجة لحظياً، يوافقوا على الطلبات، ويقفلوا الشهر. تقسيم الربح (50 / 25 / 25) في سكشن لوحده للأدمنز بس.</td></tr>
+  </table>
+  <div class="grid2 sec">
+    <div class="box"><h4>الربح بيتحسب امتى؟</h4><p>لما الفلوس تتحصّل فعلاً. الستور فوراً، والأونلاين لما شركة الشحن تورّد، والجملة مع كل دفعة بنفس نسبتها.</p></div>
+    <div class="box"><h4>ربح القطعة</h4><p>سعر البيع الفعلي − سعر المصنع. ومنه 50% لصاحب المصنع و25% لكل شريك ممول. الخصم وشحن المرفوض بيتخصموا من الربح المشترك.</p></div>
+  </div>
+</div>
+
+<div class="chap">
+  <div class="kicker">01</div>
+  <h2 class="ct">البداية والصلاحيات</h2>
+  <p class="lead">أول مرة السيستم يشتغل بيطلب التلاتة شركاء ونسبهم. بعدها كل واحد بيدخل بحسابه ويشوف الشاشات اللي تخصه بس.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/00-login.png"></div><div>
+    <h3>شاشة الدخول</h3>
+    <span class="who">الكل</span>
+    <div class="lbl">بتعمل إيه</div><p>كل واحد بيدخل باسم مستخدم وكلمة سر خاصين بيه. مفيش حساب مشترك، عشان أي حركة في السيستم تبقى متسجلة باسم اللي عملها.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بعد الدخول كل دور بيروح على الرئيسية بتاعته (الشريك غير الكاشير غير المصنع).</p>
+    <div class="tip">السيستم بيتفتح من المتصفح، وتقدر تعمله "إضافة للشاشة الرئيسية" فيبقى زي أي أبلكيشن على الموبايل.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/01-setup.png"></div><div>
+    <h3>تشغيل السيستم لأول مرة</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>بتدخل التلاتة شركاء: الاسم واسم الدخول وكلمة السر ونسبة كل واحد من الربح (50 / 25 / 25). وبتختار مين شريك الموافقات.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>الشاشة دي بتختفي للأبد بعد أول استخدام، والتعديل بعد كده من الإعدادات بس.</p>
+    <div class="tip">الشريكين الممولين بياخدوا صلاحية "أدمن" (إضافة مستخدمين)، وصاحب المصنع شريك كامل بيشوف كل حاجة ويوافق.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/40-settings.png"></div><div>
+    <h3>الإعدادات والمستخدمين</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>هنا بتضيف مسؤول المصنع والكاشيرين والموديريتور، وبتحدد نسبة الزيادة الافتراضية لكل قناة، ومدة الاستبدال، وتكلفة الشحن، واسم البراند.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>سياسة الخصومات (أكواد زي EID20) مش بتتحفظ على طول: بتروح طلب لموافقة التلاتة.</p>
+    <div class="tip">أي تعديل في الإعدادات بيتسجل في سجل العمليات بالقيمة القديمة والجديدة.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">02</div>
+  <h2 class="ct">الموديلات والأسعار</h2>
+  <p class="lead">كل موديل بيتعرّف مرة واحدة بألوانه ومقاساته وسعر المصنع. سعر المصنع هو أساس حساب الربح، عشان كده تغييره محتاج التلاتة.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/05-model-new.png"></div><div>
+    <h3>موديل جديد</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>بتكتب كود الموديل واسمه وسعر المصنع والألوان والمقاسات. السيستم بيعمل كل التركيبات لوحده (لون × مقاس)، وكل تركيبة بتاخد كود SKU ثابت.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>أسعار الستور والأونلاين والجملة بتتحسب أوتوماتيك من نسبة الزيادة، ولو عايز سعر مختلف تكتبه بإيدك.</p>
+    <div class="tip">الـ SKU ده هو اللي هيتربط بيه Shopify أو EasyOrders بعدين.</div></div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/06-models-desktop.png"></div><div>
+    <h3>قايمة الموديلات</h3>
+    <span class="who">الشركاء ومسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>كل الموديلات بسعر المصنع وسعر الستور، والمتاح والمتباع من كل موديل.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بتدوس على موديل تشوف كل لون ومقاس: كام في المصنع، وكام في الستور، وكام اتباع.</p>
+    <div class="tip">تغيير سعر المصنع من صفحة الموديل بيبقى طلب لموافقة التلاتة، وبيسري على القطع الجديدة بس. القطع القديمة بتفضل بسعرها.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">03</div>
+  <h2 class="ct">الإنتاج والتكويد</h2>
+  <p class="lead">دي أهم حتة في السيستم كله: مفيش قطعة بتتحسب موجودة غير لما ياخد لها ليبل بكود فريد ويتعملها سكان.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/07-opening-new.png"></div><div>
+    <h3>دفعة إنتاج / جرد افتتاحي</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>بتكتب عدد القطع من كل لون ومقاس. السيستم بيطلّع لكل قطعة كود فريد (SND-000001، SND-000002…).</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بتروح على صفحة الدفعة، تطبع الليبلز وتلزقها.</p>
+    <div class="tip">أول استخدام هيبقى "جرد افتتاحي" للبضاعة الموجودة في المصنع والستور، وبعد كده "إنتاج جديد" مع كل دفعة بتخلص.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/08-labels-thermal.png"></div><div>
+    <h3>ليبل حراري لكل قطعة</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>ليبل مقاس 50×30 مم فيه QR + رقم القطعة مكتوب (عشان لو الـ QR اتخدش) + الموديل واللون والمقاس.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بتطبعه من طابعة الليبل البلوتوث وتلزقه على التيكت المعلّق.</p>
+    <div class="tip">الـ QR جواه لينك. لو العميل صوّره بموبايله بيفتحله صفحة "منتج أصلي".</div></div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/09-labels-a4.png"></div><div>
+    <h3>شيت A4 (بديل من غير طابعة)</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>نفس الليبلز بس 36 في الصفحة، تتطبع في أي مكتبة على ورق ستيكر وتتقص.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>مفيد في الجرد الافتتاحي لما العدد يبقى كبير، أو لو طابعة الليبل عطلت.</p>
+    </div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/10-batch-scanning.png"></div><div>
+    <h3>سكان التأكيد</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>بعد ما الليبل يتلزق، بيتعمل سكان للقطعة بكاميرا الموبايل. ساعتها بس بتدخل المخزن وتبقى "متاحة".</p>
+    <div class="lbl">بتسلّم لإيه</div><p>كل سكان بيظهر في القايمة فوراً، والعداد بيقولك فاضل كام.</p>
+    <div class="tip">لو ليبل اتطبع ومااتعملوش سكان بيفضل ظاهر كتنبيه. يعني لو اتطبع 200 واتعمل سكان لـ195، الشركاء هيعرفوا إن في 5 ليبلز فين.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/11-batch-done.png"></div><div>
+    <h3>الدفعة اكتملت</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>ملخص الدفعة: كل موديل ولون ومقاس بعدده، وكام اتأكد.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>في الجرد الافتتاحي: زرار "ابعت للاعتماد" بيبعت طلب لموافقة التلاتة شركاء.</p>
+    <div class="tip">اعتماد الجرد الافتتاحي هو نقطة البداية الرسمية للشراكة. أي حاجة بعده بتتحاسب منه.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">04</div>
+  <h2 class="ct">الموافقات</h2>
+  <p class="lead">مفيش حد بياخد قرار من دماغه. الحاجات العادية بتعدّي على شريك الموافقات، والكبيرة محتاجة التلاتة.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/12-approvals.png"></div><div>
+    <h3>طلبات مستنية رد</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>كل طلب مكتوب فيه هو إيه بالظبط والأرقام. الطلبات اللي محتاجة التلاتة بيبان عليها عدّاد (1/3، 2/3…).</p>
+    <div class="lbl">بتسلّم لإيه</div><p>أول ما الموافقة تكمل، السيستم بينفذ الطلب لوحده: يغيّر السعر، يعتمد الجرد، يكمّل الفاتورة…</p>
+    <div class="tip">بتحتاج موافقة شريك واحد: الخصم، إلغاء فاتورة، أوردر جملة، تحويل قطعة لسكند، تسجيل قطعة مفقودة، تسوية جرد. بتحتاج التلاتة: سعر المصنع، سياسة الخصومات، الجرد الافتتاحي، تقفيل الشهر.</div></div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/13-approvals-history-desktop.png"></div><div>
+    <h3>تاريخ الموافقات</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>كل طلب اتقفل: مين طلبه، ومين وافق، وامتى.</p>
+    
+    <div class="tip">الموافقة والرفض بيتسجلوا في سجل العمليات كمان.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">05</div>
+  <h2 class="ct">التحويل من المصنع للستور</h2>
+  <p class="lead">القطعة مش بتنتقل بالكلام. المصنع بيبعت بالسكان، والستور بيستلم بالسكان، وأي فرق بيظهر في ساعتها.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/14-transfer-scan.png"></div><div>
+    <h3>المصنع بيجهّز التحويل</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>بيفتح تحويل جديد ويعمل سكان لكل قطعة خارجة. السيستم بيرفض أي قطعة مش في مخزن المصنع.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>"خرج التحويل": القطع بتبقى "في الطريق" لحد ما الستور يستلمها.</p>
+    <div class="tip">نفس الشاشة بتشتغل في الاتجاه العكسي (مرتجع من الستور للمصنع).</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/15-cashier-home.png"></div><div>
+    <h3>الكاشير بيشوف التحويل جاي</h3>
+    <span class="who">الكاشير</span>
+    <div class="lbl">بتعمل إيه</div><p>أول ما يفتح، بيلاقي تنبيه: تحويل جاي من المصنع فيه كذا قطعة.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بيدوس عليه ويبدأ يستلم.</p>
+    </div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/16-transfer-receive.png"></div><div>
+    <h3>الاستلام بالسكان</h3>
+    <span class="who">الكاشير</span>
+    <div class="lbl">بتعمل إيه</div><p>كل قطعة وصلت بيتعملها سكان. السيستم بيقول اتبعت كام واتستلم كام.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>"اقفل الاستلام". لو في نقص، الزرار نفسه بيقولك "اقفل بعجز 1".</p>
+    <div class="tip">قطعة مش في التحويل؟ السيستم بيقولك حطها على جنب وبلّغ الشركاء.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/17-transfer-diff.png"></div><div>
+    <h3>تحويل اتستلم بعجز</h3>
+    <span class="who">الكل</span>
+    <div class="lbl">بتعمل إيه</div><p>اتبعت 24 واتستلم 23. القطعة الناقصة ظاهرة بكودها.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بتظهر في تنبيهات الرئيسية عند الشركاء وفي التقارير.</p>
+    <div class="tip">ده بالظبط اللي بيقفل باب "القطعة ضاعت في السكة".</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">06</div>
+  <h2 class="ct">البيع في الستور</h2>
+  <p class="lead">سكان ← فاتورة ← دفع. الكاشير مايقدرش يغيّر سعر. الخصم إما كود من السياسة، أو طلب موافقة.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/18-pos.png"></div><div>
+    <h3>الكاشير</h3>
+    <span class="who">الكاشير</span>
+    <div class="lbl">بتعمل إيه</div><p>سكان للقطع اللي العميل هياخدها، ورقم موبايل العميل واسمه، وطريقة الدفع (كاش، فيزا، إنستاباي، فودافون كاش).</p>
+    <div class="lbl">بتسلّم لإيه</div><p>"تأكيد البيع": القطع بتبقى "اتباعت"، والربح بيتسجل، والفاتورة بتطلع.</p>
+    <div class="tip">لو اتعمل سكان لقطعة لسه في المصنع أو اتباعت قبل كده، السيستم بيرفضها. لو العميل ليه رصيد من استبدال قديم، بيظهر ويتخصم.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/20-pos-discount-wait.png"></div><div>
+    <h3>خصم محتاج موافقة</h3>
+    <span class="who">الكاشير ← شريك الموافقات</span>
+    <div class="lbl">بتعمل إيه</div><p>الكاشير بيكتب قيمة الخصم والسبب ويبعت. الشاشة بتستنى لحد ما الشريك يرد من موبايله، وبتتحدث لوحدها.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>لو وافق: الخصم بيتطبق والكاشير يكمّل. لو رفض: الفاتورة تكمل من غير خصم.</p>
+    <div class="tip">الخصم مايقدرش ينزّل أي قطعة تحت سعر المصنع، حتى بالموافقة.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/19-receipt.png"></div><div>
+    <h3>الفاتورة</h3>
+    <span class="who">الكاشير</span>
+    <div class="lbl">بتعمل إيه</div><p>إيصال يتطبع على طابعة الـ 58 مم، وزرار يبعت لينك الفاتورة للعميل على الواتساب برسالة جاهزة.</p>
+    
+    <div class="tip">أرقام العملاء اللي بتتجمع هنا تنفع بعدين في الإعلانات والعروض.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/45-public-receipt.png"></div><div>
+    <h3>الفاتورة عند العميل</h3>
+    <span class="who">العميل</span>
+    <div class="lbl">بتعمل إيه</div><p>اللي العميل بيشوفه لما يفتح اللينك: الفاتورة كاملة وسياسة الاستبدال.</p>
+    
+    <div class="tip">اللينك فيه مفتاح عشوائي، محدش يقدر يخمّن فواتير غيره.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/21-exchange.png"></div><div>
+    <h3>الاستبدال (48 ساعة)</h3>
+    <span class="who">الكاشير</span>
+    <div class="lbl">بتعمل إيه</div><p>سكان للقطعة الراجعة: السيستم بيتأكد إنها اتباعت من الستور، وإنها لسه في المدة. بعدين سكان للقطعة الجديدة، والفرق بيتحسب.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>لو الجديدة أغلى: العميل يدفع الفرق. لو أرخص: رصيد في الستور على رقمه، أو فرق كاش.</p>
+    <div class="tip">من غير كود سليم مفيش استبدال. بعد 48 ساعة السيستم بيرفض لوحده، مش محتاج الكاشير يحسب.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/22-sales-day.png"></div><div>
+    <h3>فواتير اليوم</h3>
+    <span class="who">الكاشير والشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>إجمالي المحصّل، وتقسيمه: كاش في الدرج، فيزا، إنستاباي وفودافون. وكل فاتورة بتفاصيلها.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>آخر اليوم الكاشير بيطابق الكاش اللي في الدرج مع الرقم ده.</p>
+    <div class="tip">إلغاء أي فاتورة بيبقى طلب موافقة بسبب مكتوب.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">07</div>
+  <h2 class="ct">الأونلاين والشحن</h2>
+  <p class="lead">الموديريتور بتدخل الأوردر، والمصنع بيجهّزه بالسكان، وشركة الشحن بتستلمه بكشف، والفلوس بتتسوّى لما توصل.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/23-order-new.png"></div><div>
+    <h3>أوردر جديد</h3>
+    <span class="who">الموديريتور</span>
+    <div class="lbl">بتعمل إيه</div><p>بيانات العميل والمحافظة والعنوان، والقطع (كل صنف ظاهر جنبه المتاح في المصنع)، والدفع: كاش عند الاستلام أو مقدم.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>الأوردر بيروح للمصنع على طول في "محتاجة تجهيز".</p>
+    <div class="tip">المتاح = اللي في المصنع ناقص المحجوز لأوردرات لسه بتتجهز، عشان ماتبيعش حاجة مش موجودة.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/24-moderator-home.png"></div><div>
+    <h3>رئيسية الموديريتور</h3>
+    <span class="who">الموديريتور</span>
+    <div class="lbl">بتعمل إيه</div><p>أوردرات النهارده، واللي بيتجهز، واللي مع المندوب، والمرفوض.</p>
+    
+    <div class="tip">الموديريتور مابتلمسش المخزن خالص.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/25-order-pick.png"></div><div>
+    <h3>التجهيز بالسكان</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>بيعمل سكان للقطعة الفعلية اللي هتتشحن. لو قطعة غلط (موديل أو مقاس مش مطلوب) السيستم بيرفضها.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>لما الأوردر يكمل بيبقى "جاهز للشحن".</p>
+    <div class="tip">كده معروف بالظبط أنهي قطعة راحت لأنهي عميل.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/26-shipping-manifest-created.png"></div><div>
+    <h3>الشحن والتحصيل</h3>
+    <span class="who">مسؤول المصنع والشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>فوق: الفلوس المستحقة من شركة الشحن، والفلوس اللي لسه مع المناديب، ونسبة المرفوض. تحت: الأوردرات الجاهزة، وبتعمل منها كشف تسليم.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>الكشف بيتطبع والمندوب بيمضي عليه.</p>
+    </div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/27-manifest-print.png"></div><div>
+    <h3>كشف التسليم</h3>
+    <span class="who">مسؤول المصنع والمندوب</span>
+    <div class="lbl">بتعمل إيه</div><p>كل شحنة برقمها والعميل والمحافظة والمبلغ المطلوب تحصيله، وإجمالي التحصيل، ومكان للتوقيعات.</p>
+    
+    <div class="tip">ده الإثبات إن الشحنات اتسلمت للمندوب.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/28-order-refused.png"></div><div>
+    <h3>أوردر مرفوض</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>الحالات بتتحدث بلزق السطور من شيت شركة الشحن (رقم الأوردر + اتسلم / مرفوض). المرفوض لازم قطعه ترجع المخزن بالسكان.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>لو القطعة مارجعتش، بتفضل ظاهرة إنها "مع شركة الشحن" وتنبيه عند الشركاء.</p>
+    <div class="tip">تكلفة الشحن الضايعة بتتخصم من الربح المشترك بنفس النسب.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/29-shipping-settle.png"></div><div>
+    <h3>التسوية مع شركة الشحن</h3>
+    <span class="who">مسؤول المصنع والشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>جدول بكل أوردر: المحصّل وتكلفة الشحن والصافي. بتختار اللي اتورّد وتكتب المبلغ اللي وصل فعلاً.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>ساعتها بس ربح الأوردرات دي بيتحسب ويدخل في التقسيم.</p>
+    <div class="tip">عشان محدش يقسم فلوس لسه في إيد شركة الشحن.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">08</div>
+  <h2 class="ct">الجملة</h2>
+  <p class="lead">كل تاجر ليه حساب وعرض سعر خاص، والأوردر محتاج موافقة، والربح بيتوزع مع كل دفعة بالنسبة.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/30-wholesale-quote.png"></div><div>
+    <h3>عرض سعر لتاجر</h3>
+    <span class="who">مسؤول المصنع أو الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>الكمية وسعر القطعة لكل موديل، وآخر معاد للدفع، وشروط الدفع. السيستم بيرفض أي سعر أقل من سعر المصنع.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بيتبعت لشريك الموافقات. لو التاجر متأخر في الدفع أو هيعدّي حد الائتمان، الطلب بيوصل وعليه تحذير.</p>
+    </div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/31-wholesale-order.png"></div><div>
+    <h3>أوردر جملة اتسلّم</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>بعد الموافقة: سكان لكل قطعة خارجة للتاجر، والتسليم مع المقدم، وبعدين أي دفعة جديدة بتتسجل.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>مع كل دفعة، جزء من الربح بنفس نسبتها بيتوزع. يعني لو دفع النص، نص الربح يتوزع.</p>
+    <div class="tip">لو التاجر مادفعش الباقي، ربحه مابيتوزعش وبيفضل ظاهر كدين.</div></div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/32-wholesale-desktop.png"></div><div>
+    <h3>التجار</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>فلوس عند التجار، والمتأخر عن معاده، وكل تاجر برصيده.</p>
+    
+    </div></section>
+</div>
+<div class="chap">
+  <div class="kicker">09</div>
+  <h2 class="ct">الضبط والجرد</h2>
+  <p class="lead">كل قطعة ليها تاريخ كامل، والجرد بالسكان بيطلع الناقص والزيادة في دقايق.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/33-piece-history.png"></div><div>
+    <h3>رحلة القطعة</h3>
+    <span class="who">الكل</span>
+    <div class="lbl">بتعمل إيه</div><p>أي قطعة تعملها سكان تعرف هي إيه وفين، وكل حاجة حصلتلها: اتعملت امتى، واتحولت، واتباعت، ورجعت، وكل خطوة باسم مين.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>من هنا كمان تقدر تحوّلها "سكند" لو فيها عيب، أو تسجلها مفقودة. الاتنين بموافقة.</p>
+    <div class="tip">السكند مايتباعش بأقل من سعر المصنع، فمفيش خسارة.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/34-stocktake.png"></div><div>
+    <h3>الجرد بالسكان</h3>
+    <span class="who">الكاشير / المصنع / الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>بتعمل سكان لكل اللي على الرفوف. السيستم بيقارن باللي المفروض يكون موجود.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>"اقفل الجرد": لو في عجز، طلب تسوية بيروح للشريك.</p>
+    <div class="tip">قطعة مش المفروض تكون هنا؟ بتظهر بعلامة.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/35-stocktake-result.png"></div><div>
+    <h3>نتيجة الجرد</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>القطع الناقصة بأكوادها، والزيادة أو اللي في مكان غلط.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بعد موافقة الشريك، الناقص بيتسجل "مفقود" ويظهر في التقارير.</p>
+    <div class="tip">أحسن حاجة: جرد مفاجئ من أحد الشركاء كل فترة.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">10</div>
+  <h2 class="ct">شاشات الشركاء</h2>
+  <p class="lead">التلاتة شركاء بيشوفوا كل حاجة لحظياً: المبيعات، والمخزون، والأرباح، ونصيب كل واحد، وكل عملية حصلت.</p>
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/02-partner-home.png"></div><div>
+    <h3>رئيسية الشريك</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>صافي ربح الشهر، والقطع اللي اتباعت، ومبيعات الستور النهارده، والمخزون. وتحت: كل حاجة محتاجة انتباه (تحويل بعجز، أوردرات متأخرة، تاجر متأخر…).</p>
+    <div class="lbl">بتسلّم لإيه</div><p>كل تنبيه بيوديك على المكان اللي فيه المشكلة.</p>
+    </div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/04-partner-home-desktop.png"></div><div>
+    <h3>نفس الرئيسية على اللابتوب</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>السيستم بيشتغل على الموبايل واللابتوب. على الشاشة الكبيرة بتظهر القايمة الجانبية بكل الأقسام.</p>
+    
+    </div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/37-profits-desktop.png"></div><div>
+    <h3>الأرباح</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>المبيعات المحصّلة، وتكلفة المصنع، وصافي الربح، والربح حسب القناة، وكل حركة دخلت الحساب.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>بعد الشهر ما يخلص: "اطلب تقفيل الشهر". بعد موافقة التلاتة الشهر بيتقفل نهائي، ومحدش يقدر يعدّل فيه.</p>
+    <div class="tip">في ملاحظة بتقولك الفلوس اللي لسه ما اتحسبتش (مع شركة الشحن أو عند التجار). دي هتدخل الشهر اللي توصل فيه. والكشف كله بيتنزل Excel.</div></div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/37c-shares-desktop.png"></div><div>
+    <h3>تقسيم الأرباح (للأدمنز بس)</h3>
+    <span class="who">الأدمنز</span>
+    <div class="lbl">بتعمل إيه</div><p>نصيب كل شريك من صافي ربح الشهر، ومنين جه الربح ده (ستور، أونلاين، جملة)، وتقسيم آخر 12 شهر. وفيها زرار طباعة للكشف.</p>
+    
+    <div class="tip">الصفحة دي في سكشن لوحدها ومش ظاهرة غير للأدمنز. الرئيسية وصفحة الأرباح مفيهمش نصيب أي حد، ولو حد مش أدمن حاول يفتح اللينك السيستم بيرجعه.</div></div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/36-inventory-desktop.png"></div><div>
+    <h3>المخزون اللحظي</h3>
+    <span class="who">الكل</span>
+    <div class="lbl">بتعمل إيه</div><p>كل موديل ولون ومقاس: كام في المصنع، وكام في الستور، وكام في الطريق، وكام محجوز لأوردرات.</p>
+    
+    <div class="tip">الصفر في الستور بيظهر باللون الأحمر، عشان تعرف تبعت إيه من المصنع.</div></div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/38-reports-desktop.png"></div><div>
+    <h3>التقارير</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>المبيعات والربح لكل قناة، ومؤشرات الضبط (خصومات، إلغاءات، تحويلات بعجز، مفقود، نسبة رفض)، والأكثر مبيعاً، والراكد، والمقاسات.</p>
+    <div class="lbl">بتسلّم لإيه</div><p>تصدير المخزون والفواتير والأوردرات وسجل العمليات Excel.</p>
+    </div></section><section class="screen wide"><div class="wideimg"><img src="file:///home/user/sondos/docs/shots/39-audit-desktop.png"></div><div>
+    <h3>سجل العمليات</h3>
+    <span class="who">الشركاء</span>
+    <div class="lbl">بتعمل إيه</div><p>كل حركة في السيستم: مين، وعمل إيه، وامتى، والتفاصيل.</p>
+    
+    <div class="tip">السجل ده مقفول من قاعدة البيانات نفسها: مايتعدلش ولا يتمسح، حتى من الأدمن. ده ضمان لصاحب المصنع وليكم إنتو كمان.</div></div></section>
+</div>
+<div class="chap">
+  <div class="kicker">11</div>
+  <h2 class="ct">حاجات صغيرة بتفرق</h2>
+  
+  <section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/41-scan.png"></div><div>
+    <h3>سكان أي قطعة</h3>
+    <span class="who">الكل</span>
+    <div class="lbl">بتعمل إيه</div><p>الكاميرا بتفتح على طول. أي قطعة تعملها سكان بتوديك على رحلتها.</p>
+    
+    <div class="tip">لو الكاميرا مش شغالة، في خانة تكتب فيها الكود بإيدك.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/03-factory-home.png"></div><div>
+    <h3>رئيسية المصنع</h3>
+    <span class="who">مسؤول المصنع</span>
+    <div class="lbl">بتعمل إيه</div><p>اللي محتاج يتعمل النهارده: أوردرات محتاجة تجهيز، وجاهز للمندوب، وجملة بتتجهز، وليبلز مستنية سكان، ومرتجعات.</p>
+    
+    </div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/42-menu.png"></div><div>
+    <h3>كل الصفحات</h3>
+    <span class="who">الكل</span>
+    <div class="lbl">بتعمل إيه</div><p>على الموبايل، الشريط اللي تحت فيه أهم 4 حاجات لكل دور، و"المزيد" فيه الباقي.</p>
+    
+    </div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/43-public-verify.png"></div><div>
+    <h3>صفحة "منتج أصلي"</h3>
+    <span class="who">العميل</span>
+    <div class="lbl">بتعمل إيه</div><p>العميل يصوّر الـ QR بموبايله، يتأكد إن القطعة أصلية من سندس ويشوف تفاصيلها.</p>
+    
+    <div class="tip">بتحمي البراند من التقليد، وبتسوّق له في نفس الوقت.</div></div></section><section class="screen"><div class="phone"><img src="file:///home/user/sondos/docs/shots/44-public-fake.png"></div><div>
+    <h3>كود مش متسجل</h3>
+    <span class="who">العميل</span>
+    <div class="lbl">بتعمل إيه</div><p>لو حد قلّد التيكت بكود مش موجود، العميل بيعرف على طول.</p>
+    
+    </div></section>
+</div>
+
+<div class="chap">
+  <div class="kicker">في الآخر</div>
+  <h2 class="ct">السيستم بيعمل إيه، وإزاي، واشمعنى</h2>
+  <p class="lead">ملخص لكل حاجة فوق، وليه اتعملت بالشكل ده.</p>
+  <div class="grid2">
+    <div class="box"><h4>بيعمل إيه</h4><ul>
+      <li>بيدّي كل قطعة رقم فريد من أول ما تخلص في المصنع.</li>
+      <li>بيعرف كل قطعة فين: المصنع، الستور، في الطريق، مع شركة الشحن، عند تاجر، اتباعت.</li>
+      <li>بيبيع في الستور، ويدخل أوردرات الأونلاين، ويدير الجملة بالدفعات.</li>
+      <li>بيحسب ربح كل قطعة ويقسمه على التلاتة آخر كل شهر.</li>
+    </ul></div>
+    <div class="box"><h4>إزاي</h4><ul>
+      <li>أبلكيشن ويب على الموبايل، من غير ما ينزل على المتاجر.</li>
+      <li>كاميرا الموبايل هي الباركود ريدر.</li>
+      <li>طابعة ليبل بلوتوث في المصنع، وطابعة إيصالات 58 مم في الستور.</li>
+      <li>قاعدة بيانات واحدة للمكانين، فالأرقام دايماً لحظية ومتطابقة.</li>
+    </ul></div>
+    <div class="box"><h4>اشمعنى كود لكل قطعة؟</h4><p>عشان التتبع الحقيقي بيبقى على مستوى القطعة مش الموديل. لو قطعة اختفت، أو رجعت في استبدال، أو اتشحنت لعميل، تعرفها هي بالذات. ونفس الكود بيقفل باب الاستبدال المضروب، وبيثبت للعميل إن المنتج أصلي.</p></div>
+    <div class="box"><h4>اشمعنى الطرف التاني بيأكد؟</h4><p>المصنع بيبعت والستور بيستلم، المصنع بيشحن والمرتجع لازم يرجع بالسكان. مفيش رقم بيعتمد على كلمة شخص واحد، فأي فرق بيبان في ساعتها.</p></div>
+    <div class="box"><h4>اشمعنى الموافقات؟</h4><p>عشان مفيش قرار بيأثر على فلوس الشراكة يتاخد من دماغ حد. الحاجات اليومية بشريك واحد عشان الشغل مايقفش، والحاجات الكبيرة (سعر المصنع، تقفيل الشهر) بالتلاتة.</p></div>
+    <div class="box"><h4>اشمعنى الربح بعد التحصيل؟</h4><p>عشان محدش يقسم فلوس لسه في إيد شركة الشحن أو تاجر. اللي اتقسم اتقبض، والباقي ظاهر لوحده لحد ما يوصل.</p></div>
+    <div class="box"><h4>اشمعنى السجل مايتمسحش؟</h4><p>السيرفر تحت إيد الشريكين الممولين. السجل المقفول ده ضمان لصاحب المصنع إن مفيش رقم اتلعب فيه، وضمان ليكم إنتو كمان لو حصل أي خلاف.</p></div>
+    <div class="box"><h4>الخطوات الجاية</h4><ul>
+      <li>عمل حساب Supabase ورفع السيستم على Vercel بالدومين.</li>
+      <li>شرا طابعة الليبل البلوتوث وطابعة الإيصالات، وموبايل أندرويد للمصنع.</li>
+      <li>تصميم التيكت الجديد بمكان لستيكر الـ QR.</li>
+      <li>الجرد الافتتاحي واعتماده من التلاتة، وبعدها التشغيل.</li>
+      <li>بعد 3 شهور: ربط Shopify أو EasyOrders بالـ SKU. وبعدين: تتبع مراحل الإنتاج.</li>
+    </ul></div>
+  </div>
+</div>
+</body></html>
