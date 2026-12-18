@@ -5,7 +5,9 @@ import { getSettings } from "@/lib/core";
 import { Receipt } from "@/components/Receipt";
 import { Icon } from "@/components/icons";
 import { Flash, Badge } from "@/components/ui";
-import { PrintBtn } from "./print";
+import { ReceiptPrint } from "@/components/NativePrint";
+import { egp, dt } from "@/lib/format";
+import { PAYMENT_NAMES } from "@/lib/core";
 import { requestCancel } from "../actions";
 
 export default async function SalePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ err?: string; ok?: string; new?: string }> }) {
@@ -28,7 +30,17 @@ export default async function SalePage({ params, searchParams }: { params: Promi
       <Flash sp={sp} />
       {sale.status === "cancelled" && <div className="alert bad">الفاتورة دي ملغية</div>}
       <div className="row wrap no-print" style={{ justifyContent: "center" }}>
-        <PrintBtn />
+        <ReceiptPrint data={{
+          brand: s.brand.name, number: sale.number, date: dt(sale.created_at), link,
+          lines: items.map((i) => ({ name: `${i.name} · ${i.color} · ${i.size}${i.exchanged ? " (اتبدلت)" : ""}`, code: i.code, price: egp(i.list_price) })),
+          totals: [
+            { label: "الإجمالي", value: egp(sale.subtotal) },
+            ...(sale.discount > 0 ? [{ label: "خصم", value: `− ${egp(sale.discount)}` }] : []),
+            ...(sale.credit_used > 0 ? [{ label: "رصيد", value: `− ${egp(sale.credit_used)}` }] : []),
+            { label: `المدفوع (${PAYMENT_NAMES[sale.payment_method]})`, value: egp(sale.total), big: true },
+          ],
+          footer: [`الاستبدال خلال ${s.exchange_hours ?? 48} ساعة بشرط وجود التيكت والكود سليم.`, "شكراً لزيارتك"],
+        }} />
         {wa && <a className="btn ghost" href={wa} target="_blank" rel="noreferrer"><Icon name="whatsapp" />ابعتها واتساب</a>}
         <a className="btn ghost" href={`/r/${sale.public_key}`} target="_blank">لينك الفاتورة</a>
       </div>

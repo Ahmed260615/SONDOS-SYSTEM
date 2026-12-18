@@ -5,6 +5,7 @@ import { Icon } from "@/components/icons";
 import { PageHead } from "@/components/ui";
 import { logout } from "@/lib/auth";
 import { redirect } from "next/navigation";
+import { AppOnly } from "@/components/NativePrint";
 
 async function doLogout() {
   "use server";
@@ -29,6 +30,14 @@ export default async function Menu() {
           </div>
         </div>
       ))}
+      <AppOnly>
+        <div className="section" style={{ marginTop: 18 }}>
+          <div className="kicker" style={{ marginBottom: 8 }}>التطبيق</div>
+          <div className="list">
+            <Link href="/printers" className="item"><span className="row"><Icon name="print" style={{ width: 20, height: 20, color: "var(--muted)" }} />الطابعات (بلوتوث)</span><Icon name="arrow" style={{ width: 16, height: 16, color: "var(--muted)" }} /></Link>
+          </div>
+        </div>
+      </AppOnly>
       <form action={doLogout} className="section"><button className="btn ghost block"><Icon name="logout" />خروج</button></form>
     </>
   );

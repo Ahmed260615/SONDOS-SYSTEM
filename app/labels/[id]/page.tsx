@@ -3,6 +3,7 @@ import { requireUser } from "@/lib/auth";
 import { q } from "@/lib/db";
 import { getSettings } from "@/lib/core";
 import { PrintButton } from "./print";
+import { AppLabelPrint } from "@/components/NativePrint";
 
 export default async function Labels({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ format?: string; only?: string }> }) {
   await requireUser("partner", "factory");
@@ -35,6 +36,7 @@ export default async function Labels({ params, searchParams }: { params: Promise
         }
       `}</style>
       <div className="bar">
+        {!a4 && <AppLabelPrint labels={pieces.map((p) => ({ brand: s.brand.name, code: p.code, name: p.name, color: p.color, size: p.size, url: `${base}/p/${p.code}` }))} />}
         <PrintButton />
         <span>{pieces.length} ليبل · {a4 ? "شيت A4 (4×9) للطباعة على ورق ستيكر" : "ليبل حراري 50×30 مم"}</span>
       </div>

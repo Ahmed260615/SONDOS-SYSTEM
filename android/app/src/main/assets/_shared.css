@@ -1,0 +1,13 @@
+@font-face { font-family: "Cairo"; src: url("Cairo-Variable.ttf"); font-weight: 200 1000; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: "Cairo", sans-serif; background: #f6f4ee; color: #1d1f17; direction: rtl; display: flex; align-items: center; justify-content: center; padding: 28px; }
+.box { width: 100%; max-width: 380px; }
+.mark { width: 64px; height: 64px; border-radius: 14px; background: #4a5632; color: #f6f4ee; display: grid; place-items: center; font-size: 36px; font-weight: 700; margin-bottom: 22px; }
+h1 { font-size: 24px; margin: 0 0 6px; font-weight: 700; }
+p { color: #6b6d61; margin: 0 0 22px; line-height: 1.7; font-size: 15px; }
+input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #d8d5c8; border-radius: 10px; background: #fff; direction: ltr; text-align: left; outline: none; }
+input:focus { border-color: #4a5632; }
+button { width: 100%; font: inherit; font-weight: 700; font-size: 16px; padding: 12px; border: 0; border-radius: 10px; background: #4a5632; color: #f6f4ee; margin-top: 12px; }
+button.ghost { background: transparent; color: #4a5632; border: 1px solid #d8d5c8; }
+.err { color: #9b2c1f; font-size: 14px; min-height: 22px; margin-top: 10px; }

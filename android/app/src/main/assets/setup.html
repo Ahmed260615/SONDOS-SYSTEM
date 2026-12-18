@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="_shared.css"><script src="bridge.js"></script><title>سندس</title></head>
+<body><div class="box">
+  <div class="mark">س</div>
+  <h1>أهلاً في سندس</h1>
+  <p>اكتب عنوان السيستم اللي على الإنترنت. ده بيتكتب مرة واحدة بس.</p>
+  <form id="f">
+    <input id="u" type="url" inputmode="url" placeholder="https://app.sondos.store" autocomplete="off" autocapitalize="off" required>
+    <div class="err" id="e"></div>
+    <button>ادخل</button>
+  </form>
+</div>
+<script>
+  var u = document.getElementById("u"), e = document.getElementById("e");
+  native("getServer", {}, function (ok, v) { if (ok && v) u.value = v; });
+  document.getElementById("f").onsubmit = function (ev) {
+    ev.preventDefault(); e.textContent = "";
+    var v = u.value.trim();
+    if (v && !/^https?:\/\//i.test(v)) v = "https://" + v;
+    native("setServer", { url: v }, function (ok, msg) { if (!ok) e.textContent = msg; });
+  };
+</script></body></html>

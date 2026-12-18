@@ -1,0 +1,44 @@
+plugins { id "com.android.application" }
+
+// Server address baked into the build: ./gradlew assembleRelease -PsondosUrl=https://app.example.com
+// Left empty, the app asks for it on first launch (and it can be changed from "الطابعات").
+def sondosUrl = (project.findProperty("sondosUrl") ?: "").toString()
+
+android {
+    namespace "com.sondos.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.sondos.app"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "SERVER_URL", "\"${sondosUrl}\""
+    }
+
+    buildFeatures { buildConfig true }
+
+    // Release signing comes from environment variables so no key lives in the repo.
+    signingConfigs {
+        release {
+            def ks = System.getenv("SONDOS_KEYSTORE")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("SONDOS_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("SONDOS_KEY_ALIAS") ?: "sondos"
+                keyPassword System.getenv("SONDOS_KEY_PASSWORD") ?: System.getenv("SONDOS_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv("SONDOS_KEYSTORE")) signingConfig signingConfigs.release
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
