@@ -20,7 +20,7 @@ export default async function Profits({ searchParams }: { searchParams: Promise<
   const pendingWs = (await one<{ v: number }>(`select coalesce(sum((o.total-o.factory_cost) * (1 - (select coalesce(sum(amount),0) from wholesale_payments where order_id=o.id)/nullif(o.total,0))),0) as v from wholesale_orders o where status='delivered'`))!.v;
   return (
     <>
-      <PageHead kicker="الشركاء" title={`أرباح ${monthName(month)}`} sub="الربح بيتحسب لما الفلوس تتحصّل فعلاً: الستور فوراً، الأونلاين لما شركة الشحن تورّد، والجملة مع كل دفعة بالنسبة">
+      <PageHead title={`أرباح ${monthName(month)}`} sub="الربح بيتحسب لما الفلوس تتحصّل فعلاً: الستور فوراً، الأونلاين لما شركة الشحن تورّد، والجملة مع كل دفعة بالنسبة">
         <form className="row"><select className="input" name="month" defaultValue={month}>{months.map((m) => <option key={m} value={m}>{monthName(m)}</option>)}</select><button className="btn ghost">عرض</button></form>
         <a className="btn ghost" href={`/api/export/profits?month=${month}`}><Icon name="log" />Excel</a>
       </PageHead>
@@ -36,9 +36,9 @@ export default async function Profits({ searchParams }: { searchParams: Promise<
           <h2>تقفيل الشهر</h2>
           <div className="card">
             {close?.status === "closed" ? <div className="row"><Badge tone="ok">الشهر مقفول</Badge><span className="small muted">{dt(close.closed_at)} · محدش يقدر يعدّل فيه</span></div>
-              : close?.status === "pending" ? <Badge tone="warn">مستني موافقة التلاتة على التقفيل</Badge>
+              : close?.status === "pending" ? <Badge tone="warn">مستني موافقة المسؤولين على التقفيل</Badge>
               : month < monthOf() ? (
-                <form action={requestClose} className="between wrap"><span className="small muted">بعد ما التلاتة يوافقوا، الشهر بيتقفل نهائي.</span><input type="hidden" name="month" value={month} /><button className="btn">اطلب تقفيل الشهر</button></form>
+                <form action={requestClose} className="between wrap"><span className="small muted">بعد ما كل المسؤولين يوافقوا، الشهر بيتقفل نهائي.</span><input type="hidden" name="month" value={month} /><button className="btn">اطلب تقفيل الشهر</button></form>
               ) : <span className="small muted">الشهر لسه شغال. التقفيل بيكون بعد ما يخلص.</span>}
           </div>
         </div>

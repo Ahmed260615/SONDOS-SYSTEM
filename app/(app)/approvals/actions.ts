@@ -16,5 +16,5 @@ export async function castVote(fd: FormData) {
     fail("/approvals", e.message);
   }
   revalidatePath("/approvals");
-  done("/approvals", r === "approved" ? "اتوافق واتنفذ" : r === "rejected" ? "اترفض" : "صوتك اتسجل، مستني باقي الشركاء");
+  done("/approvals", r === "approved" ? "اتوافق واتنفذ" : r === "rejected" ? "اترفض" : "صوتك اتسجل، مستني باقي المسؤولين");
 }

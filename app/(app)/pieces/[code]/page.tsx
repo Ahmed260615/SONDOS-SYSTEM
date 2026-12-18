@@ -15,7 +15,7 @@ export default async function PiecePage({ params, searchParams }: { params: Prom
   const user = await requireUser();
   const code = decodeURIComponent((await params).code);
   const p = await getPiece(await db(), code);
-  if (!p) return <><PageHead title="مش لاقيين القطعة" sub={code} /><Empty>الكود ده مش متسجل على السيستم. لو القطعة عندك فعلاً، بلّغ الشركاء فوراً.</Empty></>;
+  if (!p) return <><PageHead title="مش لاقيين القطعة" sub={code} /><Empty>الكود ده مش متسجل على السيستم. لو القطعة عندك فعلاً، بلّغ المسؤول فوراً.</Empty></>;
   const hist = await q(`select mv.*, u.name as by, fl.name as fname, tl.name as tname from movements mv left join users u on u.id=mv.user_id
     left join locations fl on fl.id=mv.from_location left join locations tl on tl.id=mv.to_location where piece_id=$1 order by mv.id desc`, [p.id]);
   const created = (await q("select p.created_at, b.kind, b.id as batch from pieces p left join batches b on b.id=p.batch_id where p.id=$1", [p.id]))[0];

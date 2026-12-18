@@ -12,6 +12,7 @@ export const APPROVAL_KINDS: Record<string, { name: string; all: boolean }> = {
   wholesale_order: { name: "أوردر جملة", all: false },
   cancel_sale: { name: "إلغاء فاتورة", all: false },
   stocktake_close: { name: "تسوية جرد", all: false },
+  transfer_shortage: { name: "عجز في تحويل", all: false },
   opening_stock: { name: "اعتماد الجرد الافتتاحي", all: true },
   month_close: { name: "تقفيل الشهر وتقسيم الأرباح", all: true },
 };
@@ -34,8 +35,8 @@ export async function vote(d: Db, user: User, approvalId: number, decision: "app
   );
   if (!a) throw new Error("الطلب مش موجود");
   if (a.status !== "pending") throw new Error("الطلب ده اتقفل خلاص");
-  if (user.role !== "partner") throw new Error("الموافقات للشركاء بس");
-  if (a.required === 1 && !user.is_approver) throw new Error("الطلب ده محتاج شريك الموافقات");
+  if (user.role !== "partner") throw new Error("الموافقات للمسؤولين بس");
+  if (a.required === 1 && !user.is_approver) throw new Error("الطلب ده محتاج مسؤول الموافقات");
   await d.q(
     "insert into approval_votes (approval_id, user_id, decision, note) values ($1,$2,$3,$4) on conflict (approval_id, user_id) do update set decision=excluded.decision, note=excluded.note, created_at=now()",
     [approvalId, user.id, decision, note ?? null],
@@ -104,6 +105,16 @@ async function onApproved(d: Db, user: User, a: { id: number; kind: string; payl
         await move(d, id, "lost", { from: piece?.location_id, status: "lost", location: null, ref_type: "stocktake", ref_id: p.stocktake_id, note: "ناقص في الجرد", user });
       }
       await d.q("update stocktakes set status='closed', closed_at=now() where id=$1", [p.stocktake_id]);
+      break;
+    }
+    case "transfer_shortage": {
+      // only what is still missing now: pieces found after closing were already received
+      const t = (await d.one<{ from_location: number }>("select from_location from transfers where id=$1", [p.transfer_id]))!;
+      const missing = await d.q<{ piece_id: number }>(
+        "select ti.piece_id from transfer_items ti join pieces pc on pc.id=ti.piece_id where ti.transfer_id=$1 and not ti.received and pc.status='in_transit'",
+        [p.transfer_id],
+      );
+      for (const m of missing) await move(d, m.piece_id, "lost", { from: t.from_location, status: "lost", location: null, ref_type: "transfer", ref_id: p.transfer_id, note: "ناقصة في تحويل", user });
       break;
     }
     case "opening_stock":

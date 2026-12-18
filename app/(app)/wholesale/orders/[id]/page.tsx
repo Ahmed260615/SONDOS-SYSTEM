@@ -6,7 +6,7 @@ import { PageHead, Badge, Flash, Stat, STATUS_TONE } from "@/components/ui";
 import { ScanSession } from "@/components/ScanSession";
 import { addPayment, deliverWholesale, dispatchPiece } from "../../actions";
 
-const WS: Record<string, string> = { pending_approval: "مستني موافقة الشريك", approved: "موافق عليه · جهّز بالسكان", rejected: "مرفوض", delivered: "اتسلّم" };
+const WS: Record<string, string> = { pending_approval: "مستني موافقة المسؤول", approved: "موافق عليه · جهّز بالسكان", rejected: "مرفوض", delivered: "اتسلّم" };
 const METHODS = <><option value="cash">كاش</option><option value="instapay">إنستاباي</option><option value="vodafone">فودافون كاش</option><option value="bank">تحويل بنكي</option></>;
 
 export default async function WholesaleOrder({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ err?: string; ok?: string }> }) {
@@ -29,7 +29,7 @@ export default async function WholesaleOrder({ params, searchParams }: { params:
       <Flash sp={await searchParams} />
       <div className="grid g4">
         <Stat label="الإجمالي" value={egp(o.total)} unit="ج.م" />
-        <Stat label="ربح الأوردر" value={egp(profit)} unit="ج.م" hint="بيتوزع على الشركاء مع كل دفعة بالنسبة" />
+        <Stat label="ربح الأوردر" value={egp(profit)} unit="ج.م" hint="بيتحسب مع كل دفعة بتتحصّل" />
         <Stat label="اتدفع" value={egp(paid)} unit="ج.م" hint={o.total ? `${Math.round((paid / o.total) * 100)}% من الربح اتوزع` : undefined} />
         <Stat label="الباقي" value={egp(left)} unit="ج.م" />
       </div>

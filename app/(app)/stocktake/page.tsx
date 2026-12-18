@@ -11,7 +11,7 @@ export default async function Stocktakes() {
     from stocktakes s join locations l on l.id=s.location_id left join users u on u.id=s.created_by order by s.id desc limit 50`);
   return (
     <>
-      <PageHead kicker="الضبط" title="الجرد بالسكان" sub="اعمل سكان لكل اللي على الرفوف، والسيستم يطلع الناقص والزيادة. الأفضل جرد مفاجئ من الشركاء كل فترة." />
+      <PageHead kicker="الضبط" title="الجرد بالسكان" sub="سكان لكل اللي على الرفوف، والسيستم يطلّع الناقص والزيادة." />
       <form action={openStocktake} className="card row wrap" style={{ marginBottom: 18 }}>
         <select className="input" name="location" style={{ maxWidth: 220 }} defaultValue={user.role === "cashier" ? "store" : "factory"}>
           <option value="factory">مخزن المصنع</option><option value="store">الستور</option>

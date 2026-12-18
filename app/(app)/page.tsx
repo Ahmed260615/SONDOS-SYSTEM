@@ -6,6 +6,7 @@ import { monthSummary } from "@/lib/profit";
 import { egp, monthName } from "@/lib/format";
 import { PageHead, Stat, Flash, LinkBtn } from "@/components/ui";
 import { Icon } from "@/components/icons";
+import { redirect } from "next/navigation";
 
 type Alert = { text: string; href: string; tone?: "warn" | "bad" };
 
@@ -34,6 +35,7 @@ function Alerts({ list }: { list: Alert[] }) {
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ err?: string; ok?: string }> }) {
   const user = await requireUser();
+  if (user.role === "cashier") redirect("/pos"); // the cashier's home is the till
   const sp = await searchParams;
   const greet = `أهلاً ${user.name.split(" ")[0]}`;
   const stock = (await one(`select count(*) filter (where l.code='factory')::int as factory, count(*) filter (where l.code='store')::int as store
@@ -79,26 +81,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
           <Stat label="مخزن المصنع" value={stock.factory} />
           <Link href="/orders?s=refused"><Stat label="مرتجعات مستنية استلام" value={c.refused} /></Link>
           <Link href="/transfers"><Stat label="الستور" value={stock.store} hint="التحويل للستور من صفحة التحويلات" /></Link>
-        </div>
-      </>
-    );
-  }
-
-  if (user.role === "cashier") {
-    const incoming = await q(`select t.id, (select count(*)::int from transfer_items where transfer_id=t.id) as n from transfers t join locations l on l.id=t.to_location where l.code='store' and t.status='in_transit'`);
-    return (
-      <>
-        <PageHead kicker="الستور" title={greet} />
-        <Flash sp={sp} />
-        <div className="grid g2" style={{ marginBottom: 12 }}>
-          <LinkBtn href="/pos" icon="pos">فاتورة جديدة</LinkBtn>
-          <LinkBtn href="/exchange" icon="exchange" ghost>استبدال</LinkBtn>
-        </div>
-        {incoming.map((t) => <Link key={t.id} href={`/transfers/${t.id}`} className="alert ok" style={{ display: "block" }}>تحويل #{t.id} جاي من المصنع فيه {t.n} قطعة. استلمه بالسكان ←</Link>)}
-        <div className="grid g3">
-          <Stat label="مبيعات النهارده" value={egp(today.v)} unit="ج.م" />
-          <Stat label="فواتير" value={today.n} />
-          <Stat label="قطع في الستور" value={stock.store} />
         </div>
       </>
     );

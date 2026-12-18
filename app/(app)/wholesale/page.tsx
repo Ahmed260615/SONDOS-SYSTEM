@@ -20,7 +20,7 @@ export default async function Wholesale({ searchParams }: { searchParams: Promis
   const overdue = merchants.reduce((s, m) => s + m.overdue, 0);
   return (
     <>
-      <PageHead kicker="الجملة" title="التجار وأوردرات الجملة" sub="عرض سعر لكل تاجر، موافقة الشريك، تسليم بالسكان، ودفعات بتواريخ استحقاق" />
+      <PageHead kicker="الجملة" title="التجار وأوردرات الجملة" />
       <Flash sp={await searchParams} />
       <div className="grid g3">
         <Stat label="فلوس عند التجار" value={egp(owed)} unit="ج.م" />

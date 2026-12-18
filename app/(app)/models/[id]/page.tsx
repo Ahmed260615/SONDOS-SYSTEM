@@ -60,7 +60,7 @@ export default async function ModelPage({ params, searchParams }: { params: Prom
           <div className="stack">
             <form action={requestFactoryPrice} className="card form">
               <h2>تغيير سعر المصنع</h2>
-              <p className="sub small">محتاج موافقة التلاتة شركاء. السعر الجديد يسري على القطع اللي هتتعمل بعد الموافقة بس، والقديمة بتفضل بسعرها.</p>
+              <p className="sub small">محتاج موافقة كل المسؤولين. السعر الجديد يسري على القطع اللي هتتعمل بعد الموافقة بس، والقديمة بتفضل بسعرها.</p>
               {pending ? <Badge tone="warn">مستني موافقة: {pending.title}</Badge> : (
                 <>
                   <input type="hidden" name="id" value={id} />

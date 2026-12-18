@@ -21,7 +21,8 @@ async function shot(page, name, full = false) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(250);
   // in full-page shots, let the bottom tab bar sit at the end of the page instead of floating mid-image
-  if (full) await page.addStyleTag({ content: ".tabbar{position:static!important} .main{padding-bottom:0!important}" });
+  if (full && page.viewportSize().width < 900)
+    await page.addStyleTag({ content: ".shell{flex-direction:column} .main{width:100%;padding-bottom:0!important} .tabbar{position:static!important}" });
   await page.screenshot({ path: path.join(SHOTS, name + ".png"), fullPage: full });
 }
 async function go(page, url) {
@@ -54,7 +55,10 @@ async function scan(page, code) {
   await page.waitForTimeout(120);
 }
 async function lastAlert(page) {
-  return (await page.locator(".alert").first().textContent().catch(() => ""))?.trim();
+  // the scan result sits right after the scanner; otherwise the page message
+  const scanMsg = page.locator(".scanner ~ .alert");
+  const el = (await scanMsg.count()) ? scanMsg.first() : page.locator(".alert").first();
+  return (await el.textContent().catch(() => ""))?.trim();
 }
 function assert(cond, msg) {
   if (!cond) { console.error("ASSERT FAILED:", msg); process.exitCode = 1; throw new Error(msg); }
@@ -203,25 +207,44 @@ let transferUrl;
 {
   const p = sameh;
   await go(p, "/transfers");
-  await submit(p, "تحويل جديد");
+  await submit(p, "تحويل جديد للستور");
   transferUrl = new URL(p.url()).pathname;
   for (const pc of toStore) await scan(p, pc.code);
-  await scan(p, toStore[0].code.replace(/\d$/, (d) => d)); // re-scan: already in transit -> refused
+  await scan(p, toStore[0].code); // re-scan: already in this transfer -> refused
+  assert((await lastAlert(p)).includes("متسجلة في التحويل"), "double scan refused");
+  // a wrong scan is taken back out with ×, and the piece is back in the factory
+  const extra = pieces.find((x) => !toStore.includes(x) && x.name === "فستان كتان طويل");
+  await scan(p, extra.code);
+  await Promise.all([p.waitForResponse((r) => r.request().method() === "POST"), p.click(`button[aria-label='شيل ${extra.code}']`)]);
+  await p.waitForTimeout(150);
+  assert((await lastAlert(p)).includes("اتشالت"), "wrong scan removed from draft");
+  await go(p, "/transfers");
+  await submit(p, "تحويل جديد للستور"); // an open draft exists -> same transfer, no empty one
+  assert(new URL(p.url()).pathname === transferUrl, "reuses the open draft");
   await shot(p, "14-transfer-scan");
-  await submit(p, "خرج التحويل");
-  log("transfer sent with", toStore.length, "pieces");
+  await submit(p, "خرّج التحويل");
+  // the factory can't receive what it sent
+  await go(p, transferUrl);
+  assert((await p.locator(".scanner").count()) === 0, "sender has no receive scanner");
+  log("transfer sent with", toStore.length, "pieces (double scan refused, wrong scan removed)");
 }
 {
   const p = mena;
   await go(p, "/");
+  assert(new URL(p.url()).pathname === "/pos", "cashier lands on the till");
   await shot(p, "15-cashier-home");
+  await go(p, "/transfers");
+  await shot(p, "15b-transfers-waiting");
   await go(p, transferUrl);
   for (const pc of toStore.slice(0, 23)) await scan(p, pc.code);
   await shot(p, "16-transfer-receive");
+  await submit(p, "اقفل الاستلام"); // with a shortage and no note -> refused
+  assert((await lastAlert(p)).includes("اكتب إيه اللي حصل"), "shortage needs a note");
+  await p.fill("input[name=note]", "الكرتونة وصلت مفتوحة");
   await submit(p, "اقفل الاستلام");
   await shot(p, "17-transfer-diff", true);
   assert((await p.content()).includes("القطع الناقصة"), "transfer shows shortage");
-  log("store received 23 of 24 (one missing on purpose)");
+  log("store received 23 of 24 (one missing on purpose, sent for a decision)");
 }
 const inStore = toStore.slice(0, 23);
 
@@ -234,6 +257,7 @@ let saleUrl;
   await scan(p, inStore[13].code);
   await scan(p, pieces.find((x) => !toStore.includes(x)).code); // factory piece: refused at store
   assert((await lastAlert(p)).includes("مش متاحة"), "factory piece refused at POS");
+  await p.click("summary:has-text('بيانات العميل')");
   await p.fill("input[placeholder='01xxxxxxxxx']", "01012345678");
   await p.fill("label:has-text('الاسم') input", "سارة محمود");
   await shot(p, "18-pos", true);
@@ -247,14 +271,15 @@ let saleUrl;
   const p = mena;
   await go(p, "/pos");
   await scan(p, inStore[1].code);
+  await p.click("summary:has-text('خصم')");
   await p.click("button:has-text('طلب موافقة')");
   await p.fill("input[placeholder='قيمة الخصم ج.م']", "100");
   await p.fill("input[placeholder='السبب']", "عميلة دايمة");
-  await p.click("button:has-text('ابعت للشريك')");
-  await p.waitForSelector("text=مستني موافقة الشريك");
+  await p.click("button:has-text('ابعت للمسؤول')");
+  await p.waitForSelector("text=مستني موافقة المسؤول");
   await shot(p, "20-pos-discount-wait", true);
   await approveAll(hassan, "hassan (discount)");
-  await p.waitForSelector("text=الشريك وافق", { timeout: 15000 });
+  await p.waitForSelector("text=المسؤول وافق", { timeout: 15000 });
   await p.click("button:has-text('إنستاباي')");
   await Promise.all([p.waitForURL(/\/sales\/\d+/), p.click("button:has-text('تأكيد البيع')")]);
   log("discounted sale done");
@@ -409,6 +434,28 @@ const orderUrls = [];
   await go(p, st);
   await shot(p, "35-stocktake-result", true);
   log("second-grade approved, stocktake done with a shortage");
+}
+
+/* ---------------- 10b. store returns a piece to the factory ---------------- */
+{
+  const p = mena;
+  const pc = inStore[7];
+  await go(p, "/transfers");
+  await p.click("summary:has-text('رجّع بضاعة للمصنع')");
+  await p.selectOption("select[name=reason]", "عيب في القطعة");
+  await submit(p, "افتح مرتجع");
+  const back = new URL(p.url()).pathname;
+  await scan(p, pc.code);
+  await submit(p, "خرّج التحويل");
+  await go(sameh, "/transfers");
+  assert((await sameh.content()).includes("مستني استلامك"), "factory sees the incoming return");
+  await shot(sameh, "17b-factory-transfers");
+  await go(sameh, back);
+  await scan(sameh, pc.code);
+  await submit(sameh, "اقفل الاستلام");
+  await shot(sameh, "17c-return-received", true);
+  assert((await sameh.content()).includes("وصل كامل"), "return received in full");
+  log("store returned", pc.code, "to the factory with a reason");
 }
 
 /* ---------------- 11. partner views ---------------- */

@@ -60,5 +60,5 @@ export async function requestOpeningApproval(fd: FormData) {
     const n = (await d.one<{ n: number; v: number }>("select count(*)::int as n, sum(factory_price) as v from pieces where batch_id=$1", [id]))!;
     await createApproval(d, user, "opening_stock", `اعتماد الجرد الافتتاحي #${id}: ${n.n} قطعة بقيمة مصنع ${Math.round(n.v)} ج.م`, { batch_id: id });
   }).catch((e) => fail(`/production/${id}`, e.message));
-  done(`/production/${id}`, "اتبعت للتلاتة شركاء");
+  done(`/production/${id}`, "اتبعت لموافقة المسؤولين");
 }

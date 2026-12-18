@@ -28,13 +28,13 @@ async function setup(fd: FormData) {
 export default async function Setup({ searchParams }: { searchParams: Promise<{ err?: string }> }) {
   if (await one("select 1 from users limit 1")) redirect("/login");
   const { err } = await searchParams;
-  const defaults = [["صاحب المصنع", 50], ["الشريك الممول ١", 25], ["الشريك الممول ٢", 25]] as const;
+  const defaults = [["المسؤول ١", 50], ["المسؤول ٢", 25], ["المسؤول ٣", 25]] as const;
   return (
     <main className="auth">
       <div className="box" style={{ maxWidth: 640 }}>
         <div className="mark">سندس</div>
         <h1 style={{ marginTop: 18 }}>تشغيل السيستم</h1>
-        <p className="sub">حسابات التلاتة شركاء ونسبة كل واحد من الربح. الممولين (التاني والتالت) بيبقوا أدمن تقني.</p>
+        <p className="sub">حسابات المسؤولين ونسبة كل واحد من الربح. التاني والتالت بيبقوا أدمن.</p>
         {err && <div className="alert bad" style={{ marginTop: 14 }}>كمّل البيانات، وكلمة السر 6 حروف على الأقل، والنسب مجموعها 100</div>}
         <form action={setup} className="form" style={{ marginTop: 20 }}>
           {defaults.map(([label, share], i) => (
@@ -45,7 +45,7 @@ export default async function Setup({ searchParams }: { searchParams: Promise<{ 
               <label className="f"><span>النسبة %</span><input className="input" name={`share${i}`} type="number" defaultValue={share} required /></label>
             </div>
           ))}
-          <label className="f"><span>شريك الموافقات (خصومات، إلغاء، جملة…)</span>
+          <label className="f"><span>مسؤول الموافقات (خصومات، إلغاء، جملة…)</span>
             <select className="input" name="approver" defaultValue="0">{defaults.map(([l], i) => <option key={i} value={i}>{l}</option>)}</select>
           </label>
           <button className="btn">ابدأ</button>

@@ -15,5 +15,5 @@ export async function requestCancel(fd: FormData) {
     if (await d.one("select 1 from approvals where kind='cancel_sale' and status='pending' and (payload->>'sale_id')::int=$1", [id])) throw new Error("في طلب إلغاء متبعت");
     await createApproval(d, user, "cancel_sale", `إلغاء فاتورة ${s.number} (${s.total} ج.م): ${reason}`, { sale_id: id, reason });
   }).catch((e) => fail(`/sales/${id}`, e.message));
-  done(`/sales/${id}`, "اتبعت طلب الإلغاء للشريك");
+  done(`/sales/${id}`, "اتبعت طلب الإلغاء للمسؤول");
 }

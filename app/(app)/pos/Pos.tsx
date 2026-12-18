@@ -77,13 +77,14 @@ export function Pos({ codes }: { codes: { code: string; percent: number }[] }) {
     });
   }
 
+  const blocked = pending || !cart.length || (dMode === "ask" && approval?.status === "pending");
   return (
-    <div className="grid g2" style={{ alignItems: "start" }}>
+    <div className="pos">
       <div className="stack">
-        <Scanner onCode={onCode} busy={pending} />
+        <Scanner onCode={onCode} busy={pending} compact />
         {msg && <div className={"alert " + (msg.ok ? "ok" : "bad")} style={{ margin: 0 }}>{msg.text}</div>}
         <div className="list">
-          {cart.length === 0 && <div className="empty">اعمل سكان للقطع اللي العميل هياخدها</div>}
+          {cart.length === 0 && <div className="empty">امسح أول قطعة أو اكتب الكود</div>}
           {cart.map((p) => (
             <div className="item flash" key={p.code}>
               <div>
@@ -99,18 +100,39 @@ export function Pos({ codes }: { codes: { code: string; percent: number }[] }) {
         </div>
       </div>
 
-      <div className="card stack">
-        <div className="grid g2">
-          <label className="f"><span>موبايل العميل</span><input className="input" dir="ltr" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} onBlur={lookupPhone} placeholder="01xxxxxxxxx" /></label>
-          <label className="f"><span>الاسم</span><input className="input" value={name} onChange={(e) => setName(e.target.value)} /></label>
+      <div className="card stack pay">
+        <div className="between">
+          <span className="muted">المطلوب{cart.length > 0 && ` · ${cart.length} قطعة`}</span>
+          <span className="num" style={{ fontSize: 34 }}>{fmt(total)} <small className="small muted">ج.م</small></span>
         </div>
-        {credit > 0 && (
-          <label className="row small"><input type="checkbox" checked={useCredit} onChange={(e) => setUseCredit(e.target.checked)} /> استخدم رصيد العميل ({fmt(credit)} ج.م)</label>
+        {(discount > 0 || creditUse > 0) && (
+          <div className="stack" style={{ gap: 2 }}>
+            <div className="between small"><span className="muted">الإجمالي</span><span className="num">{fmt(subtotal)}</span></div>
+            {discount > 0 && <div className="between small"><span className="muted">خصم</span><span className="num">− {fmt(discount)}</span></div>}
+            {creditUse > 0 && <div className="between small"><span className="muted">من رصيد العميل</span><span className="num">− {fmt(creditUse)}</span></div>}
+          </div>
         )}
 
-        <div>
-          <div className="row wrap small">
-            <span className="muted">خصم:</span>
+        <div className="seg">
+          {METHODS.map(([k, l]) => (
+            <button key={k} className={"btn " + (method === k ? "" : "ghost")} onClick={() => setMethod(k)}>{l}</button>
+          ))}
+        </div>
+
+        <details className="fold">
+          <summary>بيانات العميل <span className="muted small">اختياري</span></summary>
+          <div className="grid g2" style={{ marginTop: 10 }}>
+            <label className="f"><span>موبايل العميل</span><input className="input" dir="ltr" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value)} onBlur={lookupPhone} placeholder="01xxxxxxxxx" /></label>
+            <label className="f"><span>الاسم</span><input className="input" value={name} onChange={(e) => setName(e.target.value)} /></label>
+          </div>
+          {credit > 0 && (
+            <label className="row small" style={{ marginTop: 8 }}><input type="checkbox" checked={useCredit} onChange={(e) => setUseCredit(e.target.checked)} /> استخدم رصيد العميل ({fmt(credit)} ج.م)</label>
+          )}
+        </details>
+
+        <details className="fold" open={dMode !== "none"}>
+          <summary>خصم {discount > 0 && <span className="badge ok">− {fmt(discount)}</span>}</summary>
+          <div className="row wrap small" style={{ marginTop: 10 }}>
             <button className={"btn sm " + (dMode === "none" ? "" : "ghost")} onClick={() => setDMode("none")}>من غير</button>
             <button className={"btn sm " + (dMode === "code" ? "" : "ghost")} onClick={() => setDMode("code")}>كود حملة</button>
             <button className={"btn sm " + (dMode === "ask" ? "" : "ghost")} onClick={() => setDMode("ask")} disabled={!cart.length}>طلب موافقة</button>
@@ -118,7 +140,7 @@ export function Pos({ codes }: { codes: { code: string; percent: number }[] }) {
           {dMode === "code" && (
             <div style={{ marginTop: 10 }}>
               <input className="input mono" value={dCode} onChange={(e) => setDCode(e.target.value)} placeholder="EID20" />
-              {dCode && <div className="small" style={{ marginTop: 4, color: pc ? "var(--olive-deep)" : "var(--danger)" }}>{pc ? `خصم ${pc.percent}%` : "الكود مش موجود في سياسة الخصومات"}</div>}
+              {dCode && <div className="small" style={{ marginTop: 4, color: pc ? "var(--olive-deep)" : "var(--danger)" }}>{pc ? `خصم ${pc.percent}%` : "الكود ده مش موجود"}</div>}
             </div>
           )}
           {dMode === "ask" && (
@@ -129,29 +151,18 @@ export function Pos({ codes }: { codes: { code: string; percent: number }[] }) {
                     <input className="input" type="number" placeholder="قيمة الخصم ج.م" value={askAmount} onChange={(e) => setAskAmount(e.target.value)} />
                     <input className="input" placeholder="السبب" value={askReason} onChange={(e) => setAskReason(e.target.value)} />
                   </div>
-                  <button className="btn ghost" onClick={ask} disabled={pending || !askAmount}>ابعت للشريك</button>
+                  <button className="btn ghost" onClick={ask} disabled={pending || !askAmount}>ابعت للمسؤول</button>
                 </>
               )}
-              {approval?.status === "pending" && <div className="note warn">مستني موافقة الشريك على خصم {fmt(approval.amount)} ج.م… الشاشة هتتحدث لوحدها</div>}
-              {approval?.status === "approved" && <div className="note">الشريك وافق على خصم {fmt(approval.amount)} ج.م</div>}
-              {approval?.status === "rejected" && <div className="note bad">الشريك رفض الخصم</div>}
+              {approval?.status === "pending" && <div className="note warn">مستني موافقة المسؤول على خصم {fmt(approval.amount)} ج.م…</div>}
+              {approval?.status === "approved" && <div className="note">المسؤول وافق على خصم {fmt(approval.amount)} ج.م</div>}
+              {approval?.status === "rejected" && <div className="note bad">المسؤول رفض الخصم</div>}
             </div>
           )}
-        </div>
+        </details>
 
-        <div className="row wrap">
-          {METHODS.map(([k, l]) => (
-            <button key={k} className={"btn sm " + (method === k ? "" : "ghost")} onClick={() => setMethod(k)}>{l}</button>
-          ))}
-        </div>
-
-        <hr className="divider" style={{ margin: "4px 0" }} />
-        <div className="between small"><span className="muted">الإجمالي ({cart.length} قطعة)</span><span className="num">{fmt(subtotal)}</span></div>
-        {discount > 0 && <div className="between small"><span className="muted">خصم</span><span className="num">− {fmt(discount)}</span></div>}
-        {creditUse > 0 && <div className="between small"><span className="muted">من رصيد العميل</span><span className="num">− {fmt(creditUse)}</span></div>}
-        <div className="between"><span style={{ fontWeight: 600 }}>المطلوب</span><span className="num" style={{ fontSize: 30 }}>{fmt(total)} <small className="small muted">ج.م</small></span></div>
-        <button className="btn block" onClick={finish} disabled={pending || !cart.length || (dMode === "ask" && approval?.status === "pending")}>
-          <Icon name="check" /> تأكيد البيع
+        <button className="btn block lg" onClick={finish} disabled={blocked}>
+          <Icon name="check" /> تأكيد البيع{cart.length > 0 && ` · ${fmt(total)} ج.م`}
         </button>
       </div>
     </div>

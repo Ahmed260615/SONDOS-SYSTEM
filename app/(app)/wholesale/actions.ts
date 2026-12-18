@@ -58,7 +58,7 @@ export async function createWholesale(fd: FormData) {
     await d.q("update wholesale_orders set approval_id=$2 where id=$1", [o.id, appr]);
     return o.id;
   }).catch((e) => fail(`/wholesale/orders/new?merchant=${merchantId}`, e.message));
-  done(`/wholesale/orders/${id}`, "عرض السعر اتبعت لموافقة الشريك");
+  done(`/wholesale/orders/${id}`, "عرض السعر اتبعت لموافقة المسؤول");
 }
 
 export async function dispatchPiece(orderId: number, raw: string): Promise<ScanResult> {

@@ -43,6 +43,7 @@ export default async function SalePage({ params, searchParams }: { params: Promi
         }} />
         {wa && <a className="btn ghost" href={wa} target="_blank" rel="noreferrer"><Icon name="whatsapp" />ابعتها واتساب</a>}
         <a className="btn ghost" href={`/r/${sale.public_key}`} target="_blank">لينك الفاتورة</a>
+        <a className="btn ghost" href="/pos"><Icon name="plus" />فاتورة جديدة</a>
       </div>
       <Receipt sale={sale} items={items} brand={s.brand.name} />
       {sale.status === "done" && (

@@ -29,7 +29,7 @@ export default async function Stocktake({ params, searchParams }: { params: Prom
         <div className="section grid g2" style={{ alignItems: "start" }}>
           <ScanSession action={scanCount.bind(null, id)} rows={scans.map((x) => ({ code: x.code, title: `${x.name} · ${x.color} · ${x.size}`, sub: x.here ? undefined : "مش المفروض تكون هنا" }))} />
           <form action={closeStocktake} className="card stack">
-            <p className="sub small">لما تخلّص كل الرفوف، اقفل الجرد. القطع الناقصة هتروح للشريك يعتمد تسجيلها مفقودة.</p>
+            <p className="sub small">لما تخلّص كل الرفوف، اقفل الجرد. القطع الناقصة هتروح للمسؤول يعتمد تسجيلها مفقودة.</p>
             <input type="hidden" name="id" value={id} />
             <button className="btn block">اقفل الجرد</button>
           </form>

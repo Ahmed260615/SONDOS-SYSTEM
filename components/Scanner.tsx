@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "./icons";
 
 /** Camera QR scanner + manual code entry. Calls onCode once per distinct scan. */
-export function Scanner({ onCode, busy, autoStart = false }: { onCode: (code: string) => void; busy?: boolean; autoStart?: boolean }) {
+export function Scanner({ onCode, busy, autoStart = false, compact = false }: { onCode: (code: string) => void; busy?: boolean; autoStart?: boolean; compact?: boolean }) {
   const video = useRef<HTMLVideoElement>(null);
   const scanner = useRef<any>(null);
   const last = useRef<{ code: string; at: number }>({ code: "", at: 0 });
@@ -47,7 +47,7 @@ export function Scanner({ onCode, busy, autoStart = false }: { onCode: (code: st
   }, []);
 
   return (
-    <div className="scanner">
+    <div className={"scanner" + (compact && !on ? " compact" : "")}>
       <div className="cam">
         <video ref={video} muted playsInline style={{ display: on ? "block" : "none" }} />
         {on && <div className="frame" />}
@@ -66,6 +66,9 @@ export function Scanner({ onCode, busy, autoStart = false }: { onCode: (code: st
           setManual("");
         }}
       >
+        {compact && !on && (
+          <button type="button" className="btn ghost icon-only" onClick={start} aria-label="امسح بالكاميرا"><Icon name="camera" /></button>
+        )}
         <input className="input" value={manual} onChange={(e) => setManual(e.target.value)} placeholder="SND-000123" aria-label="كود القطعة" />
         <button className="btn ghost" disabled={busy}>إضافة</button>
         {on && <button type="button" className="btn ghost" onClick={stop}>قفل</button>}

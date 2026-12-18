@@ -125,6 +125,7 @@ table.t { width: 100%; border-collapse: collapse; font-size: 14px; }
 .alert { padding: 10px 14px; border-radius: var(--radius); font-size: 14px; margin-bottom: 16px; }
 .alert.bad { background: var(--danger-tint); color: var(--danger); }
 .alert.ok { background: var(--olive-tint); color: var(--olive-deep); }
+.alert.warn { background: var(--warn-tint); color: var(--warn); }
 .empty { padding: 36px 16px; text-align: center; color: var(--muted); font-size: 14px; }
 
 /* ---------- forms ---------- */
@@ -154,6 +155,9 @@ textarea.input { min-height: 80px; resize: vertical; }
 .scanner .frame { position: absolute; inset: 18% 22%; border: 1.5px solid rgba(246,244,238,.85); border-radius: 8px; pointer-events: none; }
 .scanner .manual { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line-soft); }
 .scanner .manual .input { direction: ltr; font-family: var(--mono); }
+.scanner.compact .cam { display: none; }
+.scanner.compact .manual { border-top: 0; }
+.btn.icon-only { padding-inline: 12px; }
 .flash { animation: flash .6s ease-out; }
 @keyframes flash { from { background: var(--olive-tint); } to { background: transparent; } }
 .toast { padding: 10px 14px; font-size: 14px; border-top: 1px solid var(--line-soft); }
@@ -171,3 +175,24 @@ textarea.input { min-height: 80px; resize: vertical; }
   body { background: #fff; }
   .content { padding: 0; max-width: none; }
 }
+
+/* ---------- cashier ---------- */
+.pos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.pos > * { min-width: 0; }
+@media (min-width: 900px) { .pos { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .pos .pay { position: sticky; top: 16px; } }
+.seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+@media (min-width: 600px) { .seg { grid-template-columns: repeat(4, 1fr); } }
+.seg .btn { padding-inline: 4px; font-size: 13.5px; }
+.fold { border-top: 1px solid var(--line-soft); padding-top: 10px; }
+.fold > summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; align-items: center; gap: 8px; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; margin-inline-start: auto; color: var(--muted); font-weight: 400; }
+.fold[open] > summary::after { content: "−"; }
+.btn.lg { padding-block: 14px; font-size: 16px; }
+
+/* ---------- transfer steps ---------- */
+.steps { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.steps li { border-top: 3px solid var(--line); padding-top: 8px; font-size: 13px; color: var(--muted); }
+.steps li b { display: block; color: var(--ink, #1d1f17); font-weight: 600; }
+.steps li.done { border-color: var(--olive); }
+.steps li span { font-size: 12px; }

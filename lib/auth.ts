@@ -74,7 +74,7 @@ export async function requireUser(...roles: Role[]): Promise<User> {
 }
 
 export const ROLE_NAMES: Record<Role, string> = {
-  partner: "شريك",
+  partner: "المسؤول",
   factory: "مسؤول المصنع",
   cashier: "كاشير",
   moderator: "موديريتور",

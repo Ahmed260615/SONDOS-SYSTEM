@@ -75,7 +75,7 @@ export async function requestFactoryPrice(fd: FormData) {
       model_id: id, old_price: m.factory_price, new_price: money(price),
     });
   }).catch((e) => fail(`/models/${id}`, e.message));
-  done(`/models/${id}`, "اتبعت طلب لموافقة التلاتة شركاء");
+  done(`/models/${id}`, "اتبعت طلب لموافقة كل المسؤولين");
 }
 
 export async function addVariants(fd: FormData) {

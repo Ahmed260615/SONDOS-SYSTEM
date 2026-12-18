@@ -7,9 +7,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const user = await requireUser();
   const s = await getSettings();
   const items = NAV.filter((i) => i.roles.includes(user.role) && (!i.adminOnly || user.is_admin));
-  const tabs = TABS[user.role].map((href) =>
-    href === "/menu" ? { href, label: "المزيد", icon: "menu" } : { href, label: shortLabel(NAV.find((n) => n.href === href)!.label), icon: NAV.find((n) => n.href === href)!.icon },
-  );
+  const tabs = TABS[user.role].map(({ href, label }) => {
+    if (href === "/menu") return { href, label: "المزيد", icon: "menu" };
+    const n = NAV.find((x) => x.href === href)!;
+    return { href, label: label ?? n.label, icon: n.icon };
+  });
   return (
     <div className="shell">
       <SideNav items={items} brand={s.brand.name} />
@@ -27,8 +29,4 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       <TabBar items={tabs} />
     </div>
   );
-}
-
-function shortLabel(l: string) {
-  return { "الموديلات والأسعار": "الموديلات", "الإنتاج والليبلز": "الإنتاج", "أوردرات الأونلاين": "الأوردرات", "سكان قطعة": "سكان" }[l] ?? l;
 }

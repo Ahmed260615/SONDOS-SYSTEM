@@ -18,5 +18,5 @@ export async function requestClose(fd: FormData) {
       `تقفيل ${month}: مبيعات محصّلة ${Math.round(s.total.revenue)} ج.م · صافي ربح ${Math.round(s.total.profit)} ج.م`, { month });
     await d.q("insert into month_closes (month, status, summary, approval_id) values ($1,'pending',$2::jsonb,$3)", [month, JSON.stringify(s), a]);
   }).catch((e) => fail(back, e.message));
-  done(back, "اتبعت للتلاتة شركاء");
+  done(back, "اتبعت لموافقة كل المسؤولين");
 }

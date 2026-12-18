@@ -16,7 +16,7 @@ export async function requestSecond(fd: FormData) {
     if (!(price >= p.factory_price)) throw new Error(`سعر السكند مينفعش يقل عن سعر المصنع (${p.factory_price})`);
     await createApproval(d, user, "mark_second", `${p.code} (${p.model_name} · ${p.color} · ${p.size}) تبقى سكند بسعر ${price}: ${fd.get("reason") || ""}`, { piece_id: p.id, second_price: price });
   }).catch((e) => fail(back, e.message));
-  done(back, "اتبعت للشريك");
+  done(back, "اتبعت للمسؤول");
 }
 
 export async function requestLost(fd: FormData) {
@@ -28,5 +28,5 @@ export async function requestLost(fd: FormData) {
     if (!p || p.status === "sold" || p.status === "lost") throw new Error("مينفعش");
     await createApproval(d, user, "stock_adjust", `${p.code} (${p.model_name}) تتسجل مفقودة: ${fd.get("reason") || ""}`, { piece_id: p.id, action: "lost", note: String(fd.get("reason") ?? "") });
   }).catch((e) => fail(back, e.message));
-  done(back, "اتبعت للشريك");
+  done(back, "اتبعت للمسؤول");
 }

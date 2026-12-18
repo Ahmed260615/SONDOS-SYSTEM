@@ -7,3 +7,5 @@
 - Sensitive actions create an approval (`createApproval`) and take effect in `lib/approvals.ts#onApproved`.
 - UI copy is Egyptian Arabic, RTL. Design tokens are in `app/globals.css`: olive accent, thin lines, no shadows, Bukra for headings and numbers, Cairo for text.
 - Verify changes end-to-end with `node scripts/e2e.mjs` against a fresh `.data`.
+- Never show the word "شريك"/"الشركاء" (or "3 partners") anywhere in the UI, docs or messages. The `partner` role is shown as **"المسؤول"** (plural "المسؤولين"). Profit split percentages appear only in the admin-only /shares page, without that word.
+- Each role lands on its own job screen with only the tabs it needs (the cashier opens straight on a new invoice). Keep page explanations short; don't add instructional sub-texts that repeat the obvious.

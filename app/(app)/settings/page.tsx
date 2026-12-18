@@ -11,7 +11,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
   const pendingPolicy = (await q("select id from approvals where kind='discount_policy' and status='pending'")).length;
   return (
     <>
-      <PageHead kicker="الشركاء" title="الإعدادات" />
+      <PageHead title="الإعدادات" />
       <Flash sp={await searchParams} />
       <div className="grid g2" style={{ alignItems: "start" }}>
         <form action={saveGeneral} className="card form">
@@ -36,7 +36,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
 
         <form action={proposePolicy} className="card form">
           <h2>سياسة الخصومات</h2>
-          <p className="sub small">الأكواد اللي الكاشير والموديريتور يقدروا يستخدموها من غير موافقة. أي تغيير هنا محتاج موافقة التلاتة. كل سطر: الكود النسبة من لـ</p>
+          <p className="sub small">الأكواد اللي الكاشير والموديريتور يقدروا يستخدموها من غير موافقة. أي تغيير هنا محتاج موافقة كل المسؤولين. كل سطر: الكود النسبة من لـ</p>
           <textarea className="input mono" name="codes" style={{ minHeight: 120 }} defaultValue={s.discount_policy.codes.map((c) => `${c.code} ${c.percent} ${c.from} ${c.to}`.trim()).join("\n")} placeholder="EID20 20 2027-03-25 2027-04-05" />
           {pendingPolicy ? <Badge tone="warn">في تعديل مستني الموافقة</Badge> : <div><button className="btn ghost">ابعت التعديل للموافقة</button></div>}
         </form>
@@ -55,7 +55,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
               {me.is_admin && (
                 <div className="row wrap small">
                   <label className="row"><input type="checkbox" name="active" defaultChecked={u.active} /> شغال</label>
-                  {u.role === "partner" && <label className="row"><input type="checkbox" name="is_approver" defaultChecked={u.is_approver} /> شريك الموافقات</label>}
+                  {u.role === "partner" && <label className="row"><input type="checkbox" name="is_approver" defaultChecked={u.is_approver} /> مسؤول الموافقات</label>}
                   <input className="input" name="password" type="password" placeholder="كلمة سر جديدة" style={{ width: 150 }} />
                   <button className="btn ghost sm">حفظ</button>
                 </div>
@@ -71,9 +71,9 @@ export default async function Settings({ searchParams }: { searchParams: Promise
                 <label className="f"><span>الاسم</span><input className="input" name="name" required /></label>
                 <label className="f"><span>اسم الدخول (إنجليزي)</span><input className="input" name="username" dir="ltr" required /></label>
                 <label className="f"><span>كلمة السر</span><input className="input" name="password" type="password" dir="ltr" required /></label>
-                <label className="f"><span>الدور</span><select className="input" name="role"><option value="cashier">كاشير</option><option value="factory">مسؤول المصنع</option><option value="moderator">موديريتور</option><option value="partner">شريك</option></select></label>
-                <label className="f"><span>نسبة الربح (للشركاء)</span><input className="input" name="share" type="number" /></label>
-                <label className="row small" style={{ alignSelf: "end" }}><input type="checkbox" name="is_approver" /> شريك الموافقات</label>
+                <label className="f"><span>الدور</span><select className="input" name="role"><option value="cashier">كاشير</option><option value="factory">مسؤول المصنع</option><option value="moderator">موديريتور</option><option value="partner">مسؤول</option></select></label>
+                <label className="f"><span>نسبة الربح (للمسؤول)</span><input className="input" name="share" type="number" /></label>
+                <label className="row small" style={{ alignSelf: "end" }}><input type="checkbox" name="is_approver" /> مسؤول الموافقات</label>
               </div>
               <div><button className="btn">إضافة</button></div>
             </form>

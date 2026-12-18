@@ -18,7 +18,7 @@ export default async function Shares({ searchParams }: { searchParams: Promise<{
   const history = await q<{ month: string; profit: number }>("select month, sum(profit) as profit from profit_entries group by month order by month desc limit 12");
   return (
     <>
-      <PageHead kicker="للأدمنز بس" title={`تقسيم أرباح ${monthName(month)}`} sub="نصيب كل شريك من صافي الربح المحصّل في الشهر">
+      <PageHead kicker="للأدمنز بس" title={`تقسيم أرباح ${monthName(month)}`} sub="من صافي الربح المحصّل في الشهر">
         <form className="row no-print"><select className="input" name="month" defaultValue={month}>{months.map((m) => <option key={m} value={m}>{monthName(m)}</option>)}</select><button className="btn ghost">عرض</button></form>
         <span className="no-print"><PrintBtn /></span>
       </PageHead>
@@ -31,10 +31,10 @@ export default async function Shares({ searchParams }: { searchParams: Promise<{
       </div>
 
       <div className="section">
-        <h2>نصيب كل شريك</h2>
+        <h2>التقسيم</h2>
         <div className="table-wrap">
           <table className="t">
-            <thead><tr><th>الشريك</th><th className="r">النسبة</th><th className="r">النصيب</th></tr></thead>
+            <thead><tr><th>الاسم</th><th className="r">النسبة</th><th className="r">النصيب</th></tr></thead>
             <tbody>
               {shares.map((s) => <tr key={s.id}><td>{s.name}</td><td className="r num">{s.partner_share}%</td><td className="r num" style={{ fontSize: 20 }}>{egp(s.amount)}</td></tr>)}
               <tr><td><b>الإجمالي</b></td><td className="r num">{shares.reduce((t, s) => t + s.partner_share, 0)}%</td><td className="r num" style={{ fontSize: 20 }}>{egp(shares.reduce((t, s) => t + s.amount, 0))}</td></tr>

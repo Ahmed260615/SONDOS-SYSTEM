@@ -48,5 +48,5 @@ export async function closeStocktake(fd: FormData) {
       await createApproval(d, user, "stocktake_close", `تسوية جرد #${id}: ${missing.length} قطعة ناقصة هتتسجل مفقودة (${missing.slice(0, 5).map((m) => m.code).join("، ")}${missing.length > 5 ? "…" : ""})`, { stocktake_id: id, missing: missing.map((m) => m.id) });
     }
   }).catch((e) => fail(`/stocktake/${id}`, e.message));
-  done(`/stocktake/${id}`, "اتقفل. لو في عجز، اتبعت للشريك يعتمد التسوية.");
+  done(`/stocktake/${id}`, "اتقفل. لو في عجز، اتبعت للمسؤول يعتمد التسوية.");
 }

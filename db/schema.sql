@@ -105,7 +105,7 @@ create table if not exists transfers (
   id serial primary key,
   from_location int not null references locations(id),
   to_location int not null references locations(id),
-  status text not null default 'draft' check (status in ('draft','in_transit','received','received_with_diff')),
+  status text not null default 'draft' check (status in ('draft','in_transit','received','received_with_diff','cancelled')),
   note text,
   created_by int references users(id),
   received_by int references users(id),
@@ -359,3 +359,11 @@ $$ language plpgsql;
 drop trigger if exists audit_log_no_update on audit_log;
 create trigger audit_log_no_update before update or delete on audit_log
   for each row execute function audit_log_readonly();
+
+-- transfers: return reason, who sent it and when, shortage note (idempotent for existing databases)
+alter table transfers drop constraint if exists transfers_status_check;
+alter table transfers add constraint transfers_status_check check (status in ('draft','in_transit','received','received_with_diff','cancelled'));
+alter table transfers add column if not exists reason text;
+alter table transfers add column if not exists sent_by int references users(id);
+alter table transfers add column if not exists sent_at timestamptz;
+alter table transfers add column if not exists receive_note text;

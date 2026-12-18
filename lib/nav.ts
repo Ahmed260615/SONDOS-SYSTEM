@@ -12,7 +12,7 @@ export interface NavItem {
 const ALL: Role[] = ["partner", "factory", "cashier", "moderator"];
 
 export const NAV: NavItem[] = [
-  { href: "/", label: "الرئيسية", icon: "home", roles: ALL, group: "عام" },
+  { href: "/", label: "الرئيسية", icon: "home", roles: ["partner", "factory", "moderator"], group: "عام" },
   { href: "/scan", label: "سكان قطعة", icon: "scan", roles: ALL, group: "عام" },
   { href: "/inventory", label: "المخزون", icon: "box", roles: ALL, group: "عام" },
   { href: "/approvals", label: "الموافقات", icon: "approve", roles: ["partner"], group: "عام" },
@@ -30,16 +30,17 @@ export const NAV: NavItem[] = [
   { href: "/shipping", label: "الشحن والتحصيل", icon: "truck", roles: ["partner", "factory"], group: "الأونلاين والجملة" },
   { href: "/wholesale", label: "الجملة", icon: "store", roles: ["partner", "factory"], group: "الأونلاين والجملة" },
 
-  { href: "/profits", label: "الأرباح", icon: "coins", roles: ["partner"], group: "الشركاء" },
-  { href: "/shares", label: "تقسيم الأرباح", icon: "users", roles: ["partner"], group: "الشركاء", adminOnly: true },
-  { href: "/reports", label: "التقارير", icon: "chart", roles: ["partner"], group: "الشركاء" },
-  { href: "/audit", label: "سجل العمليات", icon: "log", roles: ["partner"], group: "الشركاء" },
-  { href: "/settings", label: "الإعدادات", icon: "settings", roles: ["partner"], group: "الشركاء" },
+  { href: "/profits", label: "الأرباح", icon: "coins", roles: ["partner"], group: "الإدارة" },
+  { href: "/shares", label: "تقسيم الأرباح", icon: "users", roles: ["partner"], group: "الإدارة", adminOnly: true },
+  { href: "/reports", label: "التقارير", icon: "chart", roles: ["partner"], group: "الإدارة" },
+  { href: "/audit", label: "سجل العمليات", icon: "log", roles: ["partner"], group: "الإدارة" },
+  { href: "/settings", label: "الإعدادات", icon: "settings", roles: ["partner"], group: "الإدارة" },
 ];
 
-export const TABS: Record<Role, string[]> = {
-  partner: ["/", "/approvals", "/scan", "/profits", "/menu"],
-  factory: ["/", "/production", "/scan", "/orders", "/menu"],
-  cashier: ["/", "/pos", "/scan", "/transfers", "/menu"],
-  moderator: ["/", "/orders", "/inventory", "/menu"],
+/** Bottom tabs per role: only what that job uses every day. The label overrides the menu label. */
+export const TABS: Record<Role, { href: string; label?: string }[]> = {
+  partner: [{ href: "/" }, { href: "/approvals" }, { href: "/scan", label: "سكان" }, { href: "/profits" }, { href: "/menu" }],
+  factory: [{ href: "/" }, { href: "/production", label: "الإنتاج" }, { href: "/transfers" }, { href: "/orders", label: "الأوردرات" }, { href: "/menu" }],
+  cashier: [{ href: "/pos", label: "بيع" }, { href: "/sales" }, { href: "/exchange" }, { href: "/transfers", label: "البضاعة" }, { href: "/menu" }],
+  moderator: [{ href: "/" }, { href: "/orders", label: "الأوردرات" }, { href: "/inventory" }, { href: "/menu" }],
 };

@@ -35,8 +35,8 @@ export default async function BatchPage({ params, searchParams }: { params: Prom
       </div>
       {b.kind === "opening" && (
         <div className="card section between wrap">
-          <div><h2 style={{ margin: 0 }}>اعتماد الجرد الافتتاحي</h2><p className="sub small">نقطة البداية الرسمية للشراكة. بيحتاج موافقة التلاتة.</p></div>
-          {b.status === "confirmed" ? <Badge tone="ok">معتمد</Badge> : appr?.status === "pending" ? <Badge tone="warn">مستني موافقة الشركاء</Badge> : (
+          <div><h2 style={{ margin: 0 }}>اعتماد الجرد الافتتاحي</h2><p className="sub small">نقطة البداية الرسمية للمخزون. بيحتاج موافقة كل المسؤولين.</p></div>
+          {b.status === "confirmed" ? <Badge tone="ok">معتمد</Badge> : appr?.status === "pending" ? <Badge tone="warn">مستني موافقة المسؤولين</Badge> : (
             <form action={requestOpeningApproval}><input type="hidden" name="id" value={id} /><button className="btn" disabled={pending > 0}>ابعت للاعتماد</button></form>
           )}
         </div>

@@ -13,10 +13,10 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const BASE = process.argv[2] || "http://localhost:3100";
 const OUT = "android/app/src/main/assets/demo";
 const ROLES = [
-  { slug: "partner", user: "kareem", title: "شريك (أدمن)", who: "كريم · بيشوف كل حاجة ومعاه تقسيم الأرباح" },
-  { slug: "owner", user: "hassan", title: "شريك (صاحب المصنع)", who: "حسن · هو اللي بيوافق على الطلبات" },
+  { slug: "partner", user: "kareem", title: "المسؤول (أدمن)", who: "كريم · بيشوف كل حاجة ومعاه تقسيم الأرباح" },
+  { slug: "owner", user: "hassan", title: "المسؤول (الموافقات)", who: "حسن · هو اللي بيوافق على الطلبات" },
   { slug: "factory", user: "sameh", title: "مسؤول المصنع", who: "سامح · إنتاج وليبلز وتحويلات وشحن" },
-  { slug: "cashier", user: "mena", title: "كاشير الستور", who: "منة · بيع واستبدال وفواتير" },
+  { slug: "cashier", user: "mena", start: "/pos", title: "كاشير الستور", who: "منة · بيع واستبدال وفواتير" },
   { slug: "moderator", user: "nourhan", title: "موديريتور الأونلاين", who: "نورهان · أوردرات السوشيال" },
 ];
 const PER_FAMILY = 12; // detail pages kept per kind (e.g. /pieces/*)
@@ -64,7 +64,8 @@ for (const role of ROLES) {
   await page.fill("input[name=password]", "sondos123");
   await Promise.all([page.waitForURL((u) => !u.pathname.startsWith("/login")), page.click("button:has-text('دخول')")]);
 
-  const seen = new Set(["/"]), queue = ["/"], family = {};
+  const start = role.start ?? "/";
+  const seen = new Set([start, "/"]), queue = [start], family = {};
   let count = 0;
   while (queue.length && count < MAX_PAGES) {
     const p = queue.shift();
@@ -96,6 +97,7 @@ for (const role of ROLES) {
       .replace(/<body([^>]*)>/, (m) => m + banner(role));
     map.pages[`/${role.slug}${p}`] = save(Buffer.from(html), ".html");
   }
+  if (start !== "/") map.pages[`/${role.slug}/`] = map.pages[`/${role.slug}${start}`]; // home redirects there
   for (const a of [...assetQueue]) await fetchAsset(ctx.request, a);
   for (const a of [...assetQueue]) await fetchAsset(ctx.request, a); // fonts found inside css
   console.log(`${role.slug}: ${count} pages`);

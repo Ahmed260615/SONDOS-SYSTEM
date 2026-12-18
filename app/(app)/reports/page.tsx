@@ -36,7 +36,7 @@ export default async function Reports({ searchParams }: { searchParams: Promise<
   const maxSize = Math.max(1, ...sizes.map((s) => s.sold));
   return (
     <>
-      <PageHead kicker="الشركاء" title="التقارير" sub={`آخر ${days} يوم`}>
+      <PageHead title="التقارير" sub={`آخر ${days} يوم`}>
         {[7, 30, 90].map((d) => <Link key={d} href={`/reports?days=${d}`} className={"btn sm " + (d === days ? "" : "ghost")}>{d} يوم</Link>)}
       </PageHead>
       <div className="grid g3">

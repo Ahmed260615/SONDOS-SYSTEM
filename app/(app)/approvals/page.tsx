@@ -16,7 +16,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
   const history = rows.filter((r) => r.status !== "pending");
   return (
     <>
-      <PageHead kicker="الشركاء" title="الموافقات" sub={user.is_approver ? "إنت شريك الموافقات: الطلبات العادية بتستنى ردك، والكبيرة محتاجة التلاتة" : "الطلبات الكبيرة (أسعار المصنع، الجرد الافتتاحي، تقفيل الشهر) محتاجة صوتك"} />
+      <PageHead title="الموافقات" sub={user.is_approver ? "الطلبات العادية بتستنى ردك، والكبيرة محتاجة موافقة كل المسؤولين" : "الطلبات الكبيرة محتاجة صوتك"} />
       <Flash sp={await searchParams} />
       <h2>مستنية رد <Badge tone="warn">{pending.length}</Badge></h2>
       <div className="stack">
@@ -29,7 +29,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
             <div className="card" key={a.id}>
               <div className="between wrap">
                 <div className="kicker">{APPROVAL_KINDS[a.kind]?.name} · #{a.id} · {a.by} · {dt(a.created_at)}</div>
-                {a.required > 1 && <Badge tone="warn">موافقة التلاتة · {yes}/{a.required}</Badge>}
+                {a.required > 1 && <Badge tone="warn">موافقة الكل · {yes}/{a.required}</Badge>}
               </div>
               <div style={{ fontWeight: 600, margin: "6px 0 10px" }}>{a.title}</div>
               {(a.votes as any[]).length > 0 && <div className="small muted" style={{ marginBottom: 10 }}>{(a.votes as any[]).map((v) => `${v.name}: ${v.decision === "approve" ? "موافق" : "رافض"}`).join(" · ")}</div>}
@@ -40,7 +40,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
                   <button className="btn" name="decision" value="approve">موافق</button>
                   <button className="btn danger" name="decision" value="reject">رفض</button>
                 </form>
-              ) : <div className="small muted">{mine ? "صوتك اتسجل" : "الطلب ده لشريك الموافقات"}</div>}
+              ) : <div className="small muted">{mine ? "صوتك اتسجل" : "الطلب ده لمسؤول الموافقات"}</div>}
             </div>
           );
         })}

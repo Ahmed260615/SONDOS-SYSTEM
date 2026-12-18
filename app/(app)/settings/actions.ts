@@ -29,7 +29,7 @@ export async function proposePolicy(fd: FormData) {
   });
   if (codes.some((c) => !c.code || !(c.percent > 0 && c.percent <= 90))) fail("/settings", "كل سطر: الكود، النسبة، من تاريخ، لتاريخ");
   await tx((d) => createApproval(d, user, "discount_policy", "سياسة خصومات جديدة: " + (codes.map((c) => `${c.code} ${c.percent}%`).join("، ") || "من غير أكواد"), { policy: { codes } }));
-  done("/settings", "السياسة الجديدة اتبعتت لموافقة التلاتة");
+  done("/settings", "السياسة الجديدة اتبعتت لموافقة كل المسؤولين");
 }
 
 export async function addUser(fd: FormData) {
