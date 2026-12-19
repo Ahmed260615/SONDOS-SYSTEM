@@ -361,8 +361,12 @@ create trigger audit_log_no_update before update or delete on audit_log
   for each row execute function audit_log_readonly();
 
 -- transfers: return reason, who sent it and when, shortage note (idempotent for existing databases)
-alter table transfers drop constraint if exists transfers_status_check;
-alter table transfers add constraint transfers_status_check check (status in ('draft','in_transit','received','received_with_diff','cancelled'));
+do $$ begin
+  if not exists (select 1 from pg_constraint where conname = 'transfers_status_check' and pg_get_constraintdef(oid) like '%cancelled%') then
+    alter table transfers drop constraint if exists transfers_status_check;
+    alter table transfers add constraint transfers_status_check check (status in ('draft','in_transit','received','received_with_diff','cancelled'));
+  end if;
+end $$;
 alter table transfers add column if not exists reason text;
 alter table transfers add column if not exists sent_by int references users(id);
 alter table transfers add column if not exists sent_at timestamptz;

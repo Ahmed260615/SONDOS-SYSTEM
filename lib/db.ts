@@ -50,13 +50,24 @@ async function makePglite(): Promise<Driver> {
 
 async function makePostgres(url: string): Promise<Driver> {
   const postgres = (await import("postgres")).default;
-  const sql = postgres(url, { max: 5, prepare: false, types: { bigint: postgres.BigInt } as any });
+  const sql = postgres(url, {
+    max: 5,
+    prepare: false,
+    types: {
+      bigint: postgres.BigInt,
+      // the app passes JSON already stringified (`$1::jsonb` with JSON.stringify): send it as is,
+      // otherwise postgres-js encodes it a second time and jsonb ends up holding a string.
+      json: { to: 3802, from: [114, 3802], serialize: (x: unknown) => (typeof x === "string" ? x : JSON.stringify(x)), parse: (x: string) => JSON.parse(x) },
+    } as any,
+  });
+  // postgres-js refuses undefined parameters; PGlite (used in dev) sends them as NULL. Match it.
+  const p = (params: unknown[]) => params.map((v) => (v === undefined ? null : v)) as any[];
   const wrap = (s: any): Db => ({
     async q(text, params = []) {
-      return [...(await s.unsafe(text, params as any[]))] as any[];
+      return [...(await s.unsafe(text, p(params)))] as any[];
     },
     async one(text, params = []) {
-      return ((await s.unsafe(text, params as any[]))[0] as any) ?? null;
+      return ((await s.unsafe(text, p(params)))[0] as any) ?? null;
     },
   });
   return {
@@ -74,7 +85,9 @@ async function init(): Promise<Driver> {
   const url = process.env.DATABASE_URL;
   const d = url ? await makePostgres(url) : await makePglite();
   const schema = fs.readFileSync(path.join(process.cwd(), "db", "schema.sql"), "utf8");
-  await d.exec(schema);
+  // On a shared Postgres several server instances can start at once (Vercel): the lock makes
+  // them apply the schema one after another. A multi-statement query runs as one transaction.
+  await d.exec(url ? "select pg_advisory_xact_lock(724001);\n" + schema : schema);
   await d.exec(`
     insert into locations (code, name) values ('factory','المصنع'), ('store','الستور') on conflict do nothing;
   `);
